@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243a">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./css/style.css">
+  <title>Dashboard | GarantipanelOrders</title>
+</head>
+<body class="app-page">
+  <header class="topbar">
+    <a class="brand-inline" href="./dashboard.html"><span class="brand-mark small">GP</span><span>GARANTIPANEL<strong>ORDERS</strong></span></a>
+    <div class="topbar-actions"><span id="welcome-name" class="welcome-name"></span><button id="logout-button" class="button outline small-button">Sign out</button></div>
+  </header>
+  <main class="content">
+    <div class="page-heading">
+      <div><p class="eyebrow">FACTORY OVERVIEW</p><h1>Dashboard</h1><p class="muted">Welcome to your orders management portal.</p></div>
+      <span id="role-chip" class="role-chip">Checking access…</span>
+    </div>
+    <section class="stat-grid" aria-label="Order statistics">
+      <article class="stat-card"><span class="stat-label">Total orders</span><strong id="stat-orders">—</strong><span class="stat-hint">Current database</span></article>
+      <article class="stat-card"><span class="stat-label">Ordered meters</span><strong id="stat-ordered">—</strong><span class="stat-hint">Total quantity</span></article>
+      <article class="stat-card"><span class="stat-label">Produced meters</span><strong id="stat-produced">—</strong><span class="stat-hint">Total production</span></article>
+      <article class="stat-card"><span class="stat-label">Shipped meters</span><strong id="stat-shipped">—</strong><span class="stat-hint">Total shipment</span></article>
+    </section>
+    <section class="panel">
+      <div class="panel-heading"><div><h2>Getting started</h2><p class="muted">Your account is connected to Supabase.</p></div></div>
+      <div id="dashboard-message" class="notice">Loading your account and order summary…</div>
+      <div class="quick-links">
+        <a class="quick-link" href="./orders.html"><span class="quick-icon">▤</span><span><strong>Browse orders</strong><small>Search and review factory orders</small></span><span class="arrow">→</span></a>
+        <a id="admin-link" class="quick-link hidden" href="./admin.html"><span class="quick-icon">⚙</span><span><strong>Administration</strong><small>Owner-only administration tools</small></span><span class="arrow">→</span></a>
+      </div>
+    </section>
+    <p class="footnote">Order figures will appear after the first successful Excel import.</p>
+  </main>
+  <script type="module" src="./js/dashboard.js"></script>
+<script>if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(console.error));</script>
+</body>
+</html>

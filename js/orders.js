@@ -69,6 +69,7 @@ async function loadOrders() {
     );
 
   const customer = $("#filter-customer").value.trim();
+  const project = $("#filter-project").value.trim();
   const panelType = $("#filter-panel").value.trim();
   const dateFrom = $("#filter-date-from").value;
   const dateTo = $("#filter-date-to").value;
@@ -76,7 +77,9 @@ async function loadOrders() {
   if (customer) {
     query = query.ilike("customer_name", `%${customer}%`);
   }
-
+if (project) {
+  query = query.ilike("project", `%${project}%`);
+}
   if (panelType) {
     query = query.ilike("panel_type", `%${panelType}%`);
   }

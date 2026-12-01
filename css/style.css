@@ -660,3 +660,26 @@ body,
   border: 1px solid #a9d9b6 !important;
   font-weight: 700;
 }
+/* User Management */
+#user-form {
+  margin-top: 20px;
+}
+
+#users-message.success {
+  background: #e5f5e9;
+  color: #176b35;
+  border: 1px solid #a9d9b6;
+}
+
+#users-message.error {
+  background: #fdeaea;
+  color: #a51f28;
+  border: 1px solid #efb6ba;
+}
+
+#user-password,
+#user-email,
+#user-full-name,
+#user-role {
+  width: 100%;
+}

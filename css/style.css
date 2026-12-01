@@ -608,3 +608,36 @@ body,
 .lock-dot {
   background: #C9232D;
 }
+
+/* Login Page - Official Logo */
+
+.brand-panel-logo {
+  display: block;
+  width: min(100%, 320px);
+  height: auto;
+  object-fit: contain;
+  object-position: left center;
+  margin-bottom: 34px;
+}
+
+.mobile-brand-logo {
+  display: block;
+  width: 190px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.mobile-brand {
+  margin-bottom: 35px;
+}
+
+@media (max-width: 760px) {
+  .mobile-brand {
+    justify-content: center;
+  }
+
+  .mobile-brand-logo {
+    width: 220px;
+  }
+}

@@ -1,11 +1,11 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#C9232D">
   <link rel="stylesheet" href="./css/style.css">
-  <title>Order Details | Garantipanel Orders</title>
+  <title>Sipariş Detayları | Garantipanel</title>
 </head>
 
 <body class="app-page auth-pending">
@@ -13,72 +13,72 @@
   <header class="topbar">
     <a class="brand-inline" href="./dashboard.html">
       <img
-  src="./garantipanel-logo.png"
-  alt="Garantipanel"
-  class="brand-logo"
->
+        src="./garantipanel-logo.png"
+        alt="Garantipanel"
+        class="brand-logo"
+      >
     </a>
 
     <div class="topbar-actions">
       <a class="button outline small-button" href="./orders.html">
-        Back to Orders
+        Siparişlere Dön
       </a>
       <button class="button outline small-button" id="logout-button">
-        Logout
+        Çıkış Yap
       </button>
     </div>
   </header>
 
   <main class="content">
 
-    <p class="eyebrow">ORDER MANAGEMENT</p>
+    <p class="eyebrow">SİPARİŞ YÖNETİMİ</p>
 
     <div class="page-heading">
       <div>
-        <h1>Order Details</h1>
+        <h1>Sipariş Detayları</h1>
         <p class="page-description">
-          Complete information about this order.
+          Bu siparişe ait tüm bilgiler aşağıda yer almaktadır.
         </p>
       </div>
     </div>
 
     <div id="order-message" class="notice hidden"></div>
 
-    <!-- Order Overview -->
+    <!-- Sipariş Genel Bilgileri -->
     <section class="details-section">
       <div class="section-heading">
-        <h2>Order Overview</h2>
+        <h2>Sipariş Genel Bilgileri</h2>
         <span id="order-status"></span>
       </div>
 
       <div class="details-grid">
         <div class="detail-item">
-          <span>Order Number</span>
+          <span>Sipariş Numarası</span>
           <strong id="order-number">—</strong>
         </div>
 
         <div class="detail-item">
-          <span>Order Date</span>
+          <span>Sipariş Tarihi</span>
           <strong id="order-date">—</strong>
         </div>
 
         <div class="detail-item">
-          <span>Customer</span>
+          <span>Müşteri</span>
           <strong id="customer-name">—</strong>
         </div>
 
         <div class="detail-item">
-          <span>Project</span>
+          <span>Proje</span>
           <strong id="project">—</strong>
         </div>
 
         <div class="detail-item">
-          <span>City</span>
+          <span>Şehir</span>
           <strong id="city">—</strong>
         </div>
 
         <div class="detail-item">
-          <span>State</span>
+          <span>İl / Bölge</span>
           <strong id="state">—</strong>
         </div>
 
@@ -89,122 +89,122 @@
       </div>
     </section>
 
-    <!-- Panel Specifications -->
+    <!-- Panel Özellikleri -->
     <section class="details-section">
       <div class="section-heading">
-        <h2>Panel Specifications</h2>
+        <h2>Panel Özellikleri</h2>
       </div>
 
       <div class="details-grid">
         <div class="detail-item">
-          <span>Panel Type</span>
+          <span>Panel Tipi</span>
           <strong id="panel-type">—</strong>
         </div>
 
         <div class="detail-item">
-          <span>Thickness</span>
+          <span>Panel Kalınlığı</span>
           <strong id="panel-thickness">—</strong>
         </div>
 
         <div class="detail-item">
-          <span>Density</span>
+          <span>Yoğunluk</span>
           <strong id="density">—</strong>
         </div>
 
         <div class="detail-item">
-          <span>Chemical Type</span>
+          <span>Kimyasal Tipi</span>
           <strong id="chemical-type">—</strong>
         </div>
 
         <div class="detail-item">
-          <span>Upper Sheet</span>
+          <span>Üst Sac</span>
           <strong id="upper-sac">—</strong>
         </div>
 
         <div class="detail-item">
-          <span>Upper Color</span>
+          <span>Üst Sac Rengi</span>
           <strong id="upper-color">—</strong>
         </div>
 
         <div class="detail-item">
-          <span>Lower Sheet</span>
+          <span>Alt Sac</span>
           <strong id="lower-sac">—</strong>
         </div>
 
         <div class="detail-item">
-          <span>Lower Color</span>
+          <span>Alt Sac Rengi</span>
           <strong id="lower-color">—</strong>
         </div>
       </div>
     </section>
 
-    <!-- Quantity and Pricing -->
+    <!-- Miktar ve Fiyat Bilgileri -->
     <section class="details-section">
       <div class="section-heading">
-        <h2>Quantity & Pricing</h2>
+        <h2>Miktar ve Fiyat Bilgileri</h2>
       </div>
 
       <div class="details-grid">
         <div class="detail-item">
-          <span>Total Quantity</span>
+          <span>Toplam Miktar</span>
           <strong id="total-meter">—</strong>
         </div>
 
         <div class="detail-item">
-          <span>Unit Price</span>
+          <span>Birim Fiyat</span>
           <strong id="unit-price">—</strong>
         </div>
 
         <div class="detail-item">
-          <span>Currency</span>
+          <span>Para Birimi</span>
           <strong id="currency-code">—</strong>
         </div>
       </div>
     </section>
 
-    <!-- Production and Shipping -->
+    <!-- Üretim ve Sevkiyat -->
     <section class="details-section">
       <div class="section-heading">
-        <h2>Production & Shipping</h2>
+        <h2>Üretim ve Sevkiyat</h2>
       </div>
 
       <div class="details-grid">
         <div class="detail-item">
-          <span>Finished</span>
+          <span>Tamamlandı</span>
           <strong id="finished">—</strong>
         </div>
 
         <div class="detail-item">
-          <span>Total Production</span>
+          <span>Toplam Üretim</span>
           <strong id="total-production">—</strong>
         </div>
 
         <div class="detail-item">
-          <span>Total Shipping</span>
+          <span>Toplam Sevkiyat</span>
           <strong id="total-shipping">—</strong>
         </div>
       </div>
     </section>
 
-    <!-- Confirmation -->
+    <!-- Onay Bilgileri -->
     <section class="details-section">
       <div class="section-heading">
-        <h2>Confirmation</h2>
+        <h2>Onay Bilgileri</h2>
       </div>
 
       <div class="details-grid">
         <div class="detail-item">
-          <span>Confirmed</span>
+          <span>Onaylandı</span>
           <strong id="confirmed">—</strong>
         </div>
 
         <div class="detail-item">
-          <span>Confirmation Date</span>
+          <span>Onay Tarihi</span>
           <strong id="confirmation-date">—</strong>
         </div>
 
         <div class="detail-item">
-          <span>Cancelled</span>
+          <span>İptal Edildi</span>
           <strong id="cancelled">—</strong>
         </div>
       </div>
@@ -212,7 +212,7 @@
 
     <div class="details-footer">
       <a class="button outline" href="./orders.html">
-        Back to Orders
+        Siparişlere Dön
       </a>
     </div>
 

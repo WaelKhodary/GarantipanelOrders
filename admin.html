@@ -1,5 +1,63 @@
+
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#C9232D">
+  <link rel="stylesheet" href="./css/style.css">
+  <title>Yönetim | Garantipanel</title>
+</head>
+
 <body class="app-page auth-pending" data-required-role="manager">
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="./css/style.css"><title>Administration | GarantipanelOrders</title></head>
-<body class="app-page"><header class="topbar"><a class="brand-inline" href="./dashboard.html"><span class="brand-mark small">GP</span><span>GARANTIPANEL<strong>ORDERS</strong></span></a><a class="button outline small-button" href="./dashboard.html">Dashboard</a></header><main class="content"><p class="eyebrow">OWNER AREA</p><h1>Administration</h1><div class="notice">This area is a placeholder. Excel import and user management will be protected by server-side manager permissions and implemented in a later step.</div></main>
-<script type="module" src="./js/guard.js"></script>
-</body></html>
+
+  <header class="topbar">
+    <a class="brand-inline" href="./dashboard.html">
+      <img
+        src="./garantipanel-logo.png"
+        alt="Garantipanel"
+        class="brand-logo"
+      >
+    </a>
+
+    <div class="topbar-actions">
+      <a class="button outline small-button" href="./dashboard.html">
+        Kontrol Paneli
+      </a>
+    </div>
+  </header>
+
+  <main class="content">
+
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">YÖNETİCİ ALANI</p>
+        <h1>Yönetim</h1>
+        <p class="muted">Kullanıcı hesaplarını ve sistem erişimlerini yönetin.</p>
+      </div>
+
+      <span class="role-chip">YÖNETİCİ</span>
+    </div>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Kullanıcı Yönetimi</h2>
+          <p class="muted">
+            Sisteme erişebilecek çalışanların hesaplarını buradan yöneteceğiz.
+          </p>
+        </div>
+      </div>
+
+      <div class="notice">
+        Kullanıcı oluşturma, kullanıcıları listeleme ve hesapları
+        etkinleştirme veya devre dışı bırakma özellikleri hazırlanıyor.
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="./js/guard.js"></script>
+
+</body>
+</html>

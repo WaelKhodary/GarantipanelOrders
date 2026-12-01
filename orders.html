@@ -1,11 +1,10 @@
-
 <!doctype html>
-<html lang="en">
+<html lang="tr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10243a">
-  <title>Orders | Garantipanel Orders</title>
+  <meta name="theme-color" content="#C9232D">
+  <title>Siparişler | Garantipanel</title>
   <link rel="stylesheet" href="./css/style.css">
 </head>
 
@@ -14,19 +13,19 @@
   <header class="topbar">
     <a class="brand-inline" href="./dashboard.html">
       <img
-  src="./garantipanel-logo.png"
-  alt="Garantipanel"
-  class="brand-logo"
->
+        src="./garantipanel-logo.png"
+        alt="Garantipanel"
+        class="brand-logo"
+      >
     </a>
 
     <div class="topbar-actions">
       <span id="welcome-name" class="welcome-name"></span>
       <a class="button outline small-button" href="./dashboard.html">
-        Dashboard
+        Kontrol Paneli
       </a>
       <button id="logout-button" class="button outline small-button">
-        Sign out
+        Çıkış Yap
       </button>
     </div>
   </header>
@@ -35,18 +34,18 @@
 
     <div class="page-heading">
       <div>
-        <p class="eyebrow">ORDER MANAGEMENT</p>
-        <h1>Orders</h1>
-        <p class="muted">Browse and search all imported customer orders.</p>
+        <p class="eyebrow">SİPARİŞ YÖNETİMİ</p>
+        <h1>Siparişler</h1>
+        <p class="muted">Sisteme aktarılan tüm müşteri siparişlerini görüntüleyin ve arayın.</p>
       </div>
-      <span class="role-chip">READ ONLY</span>
+      <span class="role-chip">SALT OKUNUR</span>
     </div>
 
     <section class="panel orders-filter-panel">
 
       <div class="panel-heading">
-        <h2>Find Orders</h2>
-        <p class="muted">Use the filters below to find an order.</p>
+        <h2>Sipariş Ara</h2>
+        <p class="muted">Aradığınız siparişi bulmak için aşağıdaki filtreleri kullanın.</p>
       </div>
 
       <form id="filter-form">
@@ -54,38 +53,39 @@
         <div class="orders-filter-grid">
 
           <div class="filter-field">
-            <label for="filter-customer">Customer name</label>
+            <label for="filter-customer">Müşteri Adı</label>
             <input
               type="search"
               id="filter-customer"
-              placeholder="Search customer..."
-            >
-          </div>
-          
-<div class="filter-field">
-  <label for="filter-project">Project</label>
-  <input
-    type="search"
-    id="filter-project"
-    placeholder="proje Adı..."
-  >
-</div>
-          <div class="filter-field">
-            <label for="filter-panel">Panel type</label>
-            <input
-              type="text"
-              id="filter-panel"
-              placeholder="e.g. 3 Hadve, 5 Hadve..."
+              placeholder="Müşteri adıyla arayın..."
             >
           </div>
 
           <div class="filter-field">
-            <label for="filter-date-from">Order date from</label>
+            <label for="filter-project">Proje</label>
+            <input
+              type="search"
+              id="filter-project"
+              placeholder="Proje adı..."
+            >
+          </div>
+
+          <div class="filter-field">
+            <label for="filter-panel">Panel Tipi</label>
+            <input
+              type="text"
+              id="filter-panel"
+              placeholder="Örn. 3 Hadve, 5 Hadve..."
+            >
+          </div>
+
+          <div class="filter-field">
+            <label for="filter-date-from">Başlangıç Tarihi</label>
             <input type="date" id="filter-date-from">
           </div>
 
           <div class="filter-field">
-            <label for="filter-date-to">Order date to</label>
+            <label for="filter-date-to">Bitiş Tarihi</label>
             <input type="date" id="filter-date-to">
           </div>
 
@@ -93,12 +93,11 @@
 
         <div class="filter-actions">
           <button type="submit" class="button primary">
-            Search Orders
+            Siparişleri Ara
           </button>
 
-          <button type="button" id="clear-filters"
-            class="button outline">
-            Clear Filters
+          <button type="button" id="clear-filters" class="button outline">
+            Filtreleri Temizle
           </button>
         </div>
 
@@ -106,27 +105,29 @@
     </section>
 
     <div id="orders-message" class="notice hidden" role="status"></div>
-<div class="orders-summary">
 
-  <div class="summary-card">
-    <span class="summary-label">MATCHING ORDERS</span>
-    <strong id="summary-orders">—</strong>
-    <small>Orders matching current filters</small>
-  </div>
+    <div class="orders-summary">
 
-  <div class="summary-card">
-    <span class="summary-label">TOTAL QUANTITY</span>
-    <strong id="summary-m2">—</strong>
-    <small>Total square meters (m²)</small>
-  </div>
+      <div class="summary-card">
+        <span class="summary-label">EŞLEŞEN SİPARİŞ SAYISI</span>
+        <strong id="summary-orders">—</strong>
+        <small>Mevcut filtrelere uyan sipariş sayısı</small>
+      </div>
 
-</div>
+      <div class="summary-card">
+        <span class="summary-label">TOPLAM MİKTAR</span>
+        <strong id="summary-m2">—</strong>
+        <small>Toplam metrekare (m²)</small>
+      </div>
+
+    </div>
+
     <section class="panel orders-table-panel">
 
       <div class="orders-table-heading">
         <div>
-          <h2>Order Records</h2>
-          <p id="orders-count" class="muted">Loading orders...</p>
+          <h2>Sipariş Kayıtları</h2>
+          <p id="orders-count" class="muted">Siparişler yükleniyor...</p>
         </div>
       </div>
 
@@ -134,21 +135,21 @@
         <table class="orders-table">
           <thead>
             <tr>
-              <th>Order No.</th>
-              <th>Date</th>
-              <th>Customer / Project</th>
-              <th>Panel Type</th>
-              <th>Thickness</th>
-              <th class="numeric">Quantity</th>
-              <th>Status</th>
-              <th>Details</th>
+              <th>Sipariş No.</th>
+              <th>Tarih</th>
+              <th>Müşteri / Proje</th>
+              <th>Panel Tipi</th>
+              <th>Kalınlık</th>
+              <th class="numeric">Miktar</th>
+              <th>Durum</th>
+              <th>Detay</th>
             </tr>
           </thead>
 
           <tbody id="orders-table-body">
             <tr>
               <td colspan="8" class="table-message">
-                Loading orders...
+                Siparişler yükleniyor...
               </td>
             </tr>
           </tbody>
@@ -156,17 +157,15 @@
       </div>
 
       <div class="pagination">
-        <span id="pagination-info">Loading...</span>
+        <span id="pagination-info">Yükleniyor...</span>
 
         <div class="pagination-buttons">
-          <button id="previous-page"
-            class="button outline small-button" disabled>
-            Previous
+          <button id="previous-page" class="button outline small-button" disabled>
+            Önceki
           </button>
 
-          <button id="next-page"
-            class="button outline small-button" disabled>
-            Next
+          <button id="next-page" class="button outline small-button" disabled>
+            Sonraki
           </button>
         </div>
       </div>
@@ -174,7 +173,7 @@
     </section>
 
     <p class="footnote">
-      All order information is displayed in read-only mode.
+      Tüm sipariş bilgileri salt okunur modda görüntülenmektedir.
     </p>
 
   </main>

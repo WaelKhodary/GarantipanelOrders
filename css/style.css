@@ -203,3 +203,72 @@ body.auth-pending {
     min-width: 850px;
   }
 }
+
+/* Alternating Orders Table Rows */
+#orders-table-body tr:nth-child(odd) {
+  background-color: #f1f5f9;
+}
+
+#orders-table-body tr:nth-child(even) {
+  background-color: #ffffff;
+}
+
+#orders-table-body tr:hover {
+  background-color: #dbeafe;
+  transition: background-color 0.15s ease;
+}
+
+/* Orders Summary Cards */
+.orders-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 24px 0;
+}
+
+.summary-card {
+  background: #ffffff;
+  border: 1px solid #dce4ee;
+  border-left: 4px solid #2563eb;
+  border-radius: 10px;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.summary-label {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.summary-card strong {
+  color: #172554;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.summary-card small {
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* Responsive summary cards */
+@media (max-width: 600px) {
+  .orders-summary {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .summary-card {
+    padding: 16px 20px;
+  }
+
+  .summary-card strong {
+    font-size: 26px;
+  }
+}

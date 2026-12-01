@@ -1,5 +1,222 @@
-<body class="app-page auth-pending" data-required-role="manager">
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="./css/style.css"><title>Order details | GarantipanelOrders</title></head>
-<body class="app-page"><header class="topbar"><a class="brand-inline" href="./dashboard.html"><span class="brand-mark small">GP</span><span>GARANTIPANEL<strong>ORDERS</strong></span></a><a class="button outline small-button" href="./orders.html">Back to orders</a></header><main class="content"><p class="eyebrow">ORDER MANAGEMENT</p><h1>Order details</h1><div class="notice">Order details will be implemented after the orders browser.</div></main>
-<script type="module" src="./js/guard.js"></script>
-</body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="./css/style.css">
+  <title>Order Details | Garantipanel Orders</title>
+</head>
+
+<body class="app-page auth-pending">
+
+  <header class="topbar">
+    <a class="brand-inline" href="./dashboard.html">
+      <span class="brand-mark small">GP</span>
+      <span>GARANTIPANEL<strong>ORDERS</strong></span>
+    </a>
+
+    <div class="topbar-actions">
+      <a class="button outline small-button" href="./orders.html">
+        Back to Orders
+      </a>
+      <button class="button outline small-button" id="logout-button">
+        Logout
+      </button>
+    </div>
+  </header>
+
+  <main class="content">
+
+    <p class="eyebrow">ORDER MANAGEMENT</p>
+
+    <div class="page-heading">
+      <div>
+        <h1>Order Details</h1>
+        <p class="page-description">
+          Complete information about this order.
+        </p>
+      </div>
+    </div>
+
+    <div id="order-message" class="notice hidden"></div>
+
+    <!-- Order Overview -->
+    <section class="details-section">
+      <div class="section-heading">
+        <h2>Order Overview</h2>
+        <span id="order-status"></span>
+      </div>
+
+      <div class="details-grid">
+        <div class="detail-item">
+          <span>Order Number</span>
+          <strong id="order-number">—</strong>
+        </div>
+
+        <div class="detail-item">
+          <span>Order Date</span>
+          <strong id="order-date">—</strong>
+        </div>
+
+        <div class="detail-item">
+          <span>Customer</span>
+          <strong id="customer-name">—</strong>
+        </div>
+
+        <div class="detail-item">
+          <span>Project</span>
+          <strong id="project">—</strong>
+        </div>
+
+        <div class="detail-item">
+          <span>City</span>
+          <strong id="city">—</strong>
+        </div>
+
+        <div class="detail-item">
+          <span>State</span>
+          <strong id="state">—</strong>
+        </div>
+
+        <div class="detail-item">
+          <span>Pro Marka</span>
+          <strong id="pro-marka">—</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel Specifications -->
+    <section class="details-section">
+      <div class="section-heading">
+        <h2>Panel Specifications</h2>
+      </div>
+
+      <div class="details-grid">
+        <div class="detail-item">
+          <span>Panel Type</span>
+          <strong id="panel-type">—</strong>
+        </div>
+
+        <div class="detail-item">
+          <span>Thickness</span>
+          <strong id="panel-thickness">—</strong>
+        </div>
+
+        <div class="detail-item">
+          <span>Density</span>
+          <strong id="density">—</strong>
+        </div>
+
+        <div class="detail-item">
+          <span>Chemical Type</span>
+          <strong id="chemical-type">—</strong>
+        </div>
+
+        <div class="detail-item">
+          <span>Upper Sheet</span>
+          <strong id="upper-sac">—</strong>
+        </div>
+
+        <div class="detail-item">
+          <span>Upper Color</span>
+          <strong id="upper-color">—</strong>
+        </div>
+
+        <div class="detail-item">
+          <span>Lower Sheet</span>
+          <strong id="lower-sac">—</strong>
+        </div>
+
+        <div class="detail-item">
+          <span>Lower Color</span>
+          <strong id="lower-color">—</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quantity and Pricing -->
+    <section class="details-section">
+      <div class="section-heading">
+        <h2>Quantity & Pricing</h2>
+      </div>
+
+      <div class="details-grid">
+        <div class="detail-item">
+          <span>Total Quantity</span>
+          <strong id="total-meter">—</strong>
+        </div>
+
+        <div class="detail-item">
+          <span>Unit Price</span>
+          <strong id="unit-price">—</strong>
+        </div>
+
+        <div class="detail-item">
+          <span>Currency</span>
+          <strong id="currency-code">—</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Production and Shipping -->
+    <section class="details-section">
+      <div class="section-heading">
+        <h2>Production & Shipping</h2>
+      </div>
+
+      <div class="details-grid">
+        <div class="detail-item">
+          <span>Finished</span>
+          <strong id="finished">—</strong>
+        </div>
+
+        <div class="detail-item">
+          <span>Total Production</span>
+          <strong id="total-production">—</strong>
+        </div>
+
+        <div class="detail-item">
+          <span>Total Shipping</span>
+          <strong id="total-shipping">—</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Confirmation -->
+    <section class="details-section">
+      <div class="section-heading">
+        <h2>Confirmation</h2>
+      </div>
+
+      <div class="details-grid">
+        <div class="detail-item">
+          <span>Confirmed</span>
+          <strong id="confirmed">—</strong>
+        </div>
+
+        <div class="detail-item">
+          <span>Confirmation Date</span>
+          <strong id="confirmation-date">—</strong>
+        </div>
+
+        <div class="detail-item">
+          <span>Cancelled</span>
+          <strong id="cancelled">—</strong>
+        </div>
+      </div>
+    </section>
+
+    <div class="details-footer">
+      <a class="button outline" href="./orders.html">
+        Back to Orders
+      </a>
+    </div>
+
+  </main>
+
+  <script type="module" src="./js/guard.js"></script>
+  <script type="module" src="./js/order-details.js"></script>
+
+</body>
+</html>

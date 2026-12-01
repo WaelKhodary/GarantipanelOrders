@@ -1,43 +1,139 @@
-<!doctype html>
-<html lang="en">
+
+<!DOCTYPE html>
+<html lang="tr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10243a">
-  <meta name="description" content="GarantipanelOrders management portal">
+
+  <meta name="theme-color" content="#C9232D">
+  <meta name="description" content="Garantipanel Sipariş ve Üretim Yönetim Sistemi">
+
   <link rel="manifest" href="./manifest.json">
   <link rel="stylesheet" href="./css/style.css">
-  <title>GarantipanelOrders | Sign in</title>
+
+  <title>Garantipanel | Kullanıcı Girişi</title>
 </head>
+
 <body class="auth-page">
+
   <main class="auth-shell">
+
+    <!-- Desktop Branding -->
     <section class="brand-panel">
-      <div class="brand-mark">GP</div>
-      <p class="eyebrow">GARANTIPANEL</p>
-      <h1>Orders<br>Management</h1>
-      <p class="brand-copy">A secure view of factory orders, production and shipments.</p>
-      <div class="brand-footer">GARANTIPANELORDERS</div>
-    </section>
-    <section class="login-panel">
-      <div class="login-card">
-        <div class="mobile-brand"><span class="brand-mark small">GP</span><span>GARANTIPANEL</span></div>
-        <p class="eyebrow">WELCOME BACK</p>
-        <h2>Sign in</h2>
-        <p class="muted">Use your factory account to continue.</p>
-        <form id="login-form">
-          <label for="email">Email address</label>
-          <input id="email" name="email" type="email" autocomplete="username" placeholder="name@company.com" required>
-          <label for="password">Password</label>
-          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
-          <p id="login-message" class="form-message" role="status" aria-live="polite"></p>
-          <button id="login-button" class="button primary full" type="submit">Sign in <span aria-hidden="true">→</span></button>
-        </form>
-        <p class="security-note"><span class="lock-dot"></span> Private access for authorised personnel</p>
+
+      <img
+        src="./garantipanel-logo.png"
+        alt="Garantipanel"
+        class="brand-panel-logo"
+      >
+
+      <p class="eyebrow">GARANTİ PANEL</p>
+
+      <h1>
+        Sipariş ve<br>
+        Üretim Yönetimi
+      </h1>
+
+      <p class="brand-copy">
+        Fabrika siparişlerini, üretim süreçlerini ve sevkiyatları
+        güvenli ve kolay bir şekilde takip edin.
+      </p>
+
+      <div class="brand-footer">
+        GARANTİPANEL SİPARİŞ YÖNETİM SİSTEMİ
       </div>
-      <footer class="page-footer">© <span id="year"></span> Garantipanel · Orders Portal</footer>
+
     </section>
+
+    <!-- Login Area -->
+    <section class="login-panel">
+
+      <div class="login-card">
+
+        <!-- Mobile Branding -->
+        <div class="mobile-brand">
+          <img
+            src="./garantipanel-logo.png"
+            alt="Garantipanel"
+            class="mobile-brand-logo"
+          >
+        </div>
+
+        <p class="eyebrow">HOŞ GELDİNİZ</p>
+
+        <h2>Kullanıcı Girişi</h2>
+
+        <p class="muted">
+          Devam etmek için şirket hesabınızla giriş yapın.
+        </p>
+
+        <form id="login-form">
+
+          <label for="email">E-posta Adresi</label>
+
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="username"
+            placeholder="ornek@sirket.com"
+            required
+          >
+
+          <label for="password">Şifre</label>
+
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Şifrenizi girin"
+            required
+          >
+
+          <p
+            id="login-message"
+            class="form-message"
+            role="status"
+            aria-live="polite"
+          ></p>
+
+          <button
+            id="login-button"
+            class="button primary full"
+            type="submit"
+          >
+            Giriş Yap
+            <span aria-hidden="true">→</span>
+          </button>
+
+        </form>
+
+        <p class="security-note">
+          <span class="lock-dot"></span>
+          Yalnızca yetkili personelin erişimine açıktır.
+        </p>
+
+      </div>
+
+      <footer class="page-footer">
+        © <span id="year"></span> Garantipanel · Sipariş Yönetim Sistemi
+      </footer>
+
+    </section>
+
   </main>
+
   <script type="module" src="./js/auth.js"></script>
-<script>if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(console.error));</script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+          .catch(console.error);
+      });
+    }
+  </script>
+
 </body>
 </html>

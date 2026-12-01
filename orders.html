@@ -1,5 +1,161 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243a">
+  <title>Orders | Garantipanel Orders</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
 <body class="app-page auth-pending">
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="./css/style.css"><title>Orders | GarantipanelOrders</title></head>
-<body class="app-page"><header class="topbar"><a class="brand-inline" href="./dashboard.html"><span class="brand-mark small">GP</span><span>GARANTIPANEL<strong>ORDERS</strong></span></a><a class="button outline small-button" href="./dashboard.html">Dashboard</a></header><main class="content"><p class="eyebrow">ORDER MANAGEMENT</p><h1>Orders</h1><div class="notice">The secure orders browser is the next development module. Your database is not modified by this page.</div></main>
-<script type="module" src="./js/guard.js"></script>
-</body></html>
+
+  <header class="topbar">
+    <a class="brand-inline" href="./dashboard.html">
+      <span class="brand-mark small">GP</span>
+      <span>GARANTIPANEL<strong>ORDERS</strong></span>
+    </a>
+
+    <div class="topbar-actions">
+      <span id="welcome-name" class="welcome-name"></span>
+      <a class="button outline small-button" href="./dashboard.html">
+        Dashboard
+      </a>
+      <button id="logout-button" class="button outline small-button">
+        Sign out
+      </button>
+    </div>
+  </header>
+
+  <main class="content">
+
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">ORDER MANAGEMENT</p>
+        <h1>Orders</h1>
+        <p class="muted">Browse and search all imported customer orders.</p>
+      </div>
+      <span class="role-chip">READ ONLY</span>
+    </div>
+
+    <section class="panel orders-filter-panel">
+
+      <div class="panel-heading">
+        <h2>Find Orders</h2>
+        <p class="muted">Use the filters below to find an order.</p>
+      </div>
+
+      <form id="filter-form">
+
+        <div class="orders-filter-grid">
+
+          <div class="filter-field">
+            <label for="filter-customer">Customer name</label>
+            <input
+              type="search"
+              id="filter-customer"
+              placeholder="Search customer..."
+            >
+          </div>
+
+          <div class="filter-field">
+            <label for="filter-panel">Panel type</label>
+            <input
+              type="text"
+              id="filter-panel"
+              placeholder="e.g. PUR, PIR..."
+            >
+          </div>
+
+          <div class="filter-field">
+            <label for="filter-date-from">Order date from</label>
+            <input type="date" id="filter-date-from">
+          </div>
+
+          <div class="filter-field">
+            <label for="filter-date-to">Order date to</label>
+            <input type="date" id="filter-date-to">
+          </div>
+
+        </div>
+
+        <div class="filter-actions">
+          <button type="submit" class="button primary">
+            Search Orders
+          </button>
+
+          <button type="button" id="clear-filters"
+            class="button outline">
+            Clear Filters
+          </button>
+        </div>
+
+      </form>
+    </section>
+
+    <div id="orders-message" class="notice hidden" role="status"></div>
+
+    <section class="panel orders-table-panel">
+
+      <div class="orders-table-heading">
+        <div>
+          <h2>Order Records</h2>
+          <p id="orders-count" class="muted">Loading orders...</p>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="orders-table">
+          <thead>
+            <tr>
+              <th>Order No.</th>
+              <th>Date</th>
+              <th>Customer / Project</th>
+              <th>Panel Type</th>
+              <th>Thickness</th>
+              <th class="numeric">Quantity</th>
+              <th>Status</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+
+          <tbody id="orders-table-body">
+            <tr>
+              <td colspan="8" class="table-message">
+                Loading orders...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pagination">
+        <span id="pagination-info">Loading...</span>
+
+        <div class="pagination-buttons">
+          <button id="previous-page"
+            class="button outline small-button" disabled>
+            Previous
+          </button>
+
+          <button id="next-page"
+            class="button outline small-button" disabled>
+            Next
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <p class="footnote">
+      All order information is displayed in read-only mode.
+    </p>
+
+  </main>
+
+  <script type="module" src="./js/guard.js"></script>
+  <script type="module" src="./js/orders.js"></script>
+
+</body>
+</html>

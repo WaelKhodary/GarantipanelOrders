@@ -53,7 +53,39 @@ function showMessage(message, warning = false) {
   element.classList.remove("hidden");
 }
 
+async function loadOrdersSummary() {
+  const customer = $("#filter-customer").value.trim();
+  const panelType = $("#filter-panel").value.trim();
+  const project = $("#filter-project")?.value.trim() || null;
+  const dateFrom = $("#filter-date-from").value || null;
+  const dateTo = $("#filter-date-to").value || null;
+
+  const { data, error } = await supabase.rpc("get_orders_summary", {
+    p_customer: customer || null,
+    p_panel_type: panelType || null,
+    p_project: project,
+    p_date_from: dateFrom,
+    p_date_to: dateTo
+  });
+
+  if (error) {
+    console.error("Orders summary error:", error);
+    $("#summary-orders").textContent = "—";
+    $("#summary-m2").textContent = "—";
+    return;
+  }
+
+  const summary = data?.[0];
+
+  $("#summary-orders").textContent =
+    Number(summary?.matching_orders || 0).toLocaleString("en-US");
+
+  $("#summary-m2").textContent =
+    formatNumber(summary?.total_m2) + " m²";
+}
+
 async function loadOrders() {
+    loadOrdersSummary();
   const tableBody = $("#orders-table-body");
 
   tableBody.innerHTML =

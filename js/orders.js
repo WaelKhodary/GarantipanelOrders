@@ -31,18 +31,18 @@ const escapeHtml = (value) =>
 
 function getStatus(order) {
   if (order.is_cancelled) {
-    return '<span class="status cancelled">Cancelled</span>';
+    return '<span class="status cancelled">İptal Edildi</span>';
   }
 
   if (order.finished) {
-    return '<span class="status finished">Finished</span>';
+    return '<span class="status finished">Tamamlandı</span>';
   }
 
   if (order.confirmed) {
-    return '<span class="status confirmed">Confirmed</span>';
+    return '<span class="status confirmed">Onaylandı</span>';
   }
 
-  return '<span class="status pending">Pending</span>';
+  return '<span class="status pending">Beklemede</span>';
 }
 
 function showMessage(message, warning = false) {

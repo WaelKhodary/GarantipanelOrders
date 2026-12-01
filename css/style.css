@@ -653,3 +653,10 @@ body,
     width: 165px;
   }
 }
+/* Completed Order - Green Status */
+.status.finished {
+  background-color: #e5f5e9 !important;
+  color: #176b35 !important;
+  border: 1px solid #a9d9b6 !important;
+  font-weight: 700;
+}

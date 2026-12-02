@@ -683,3 +683,38 @@ body,
 #user-role {
   width: 100%;
 }
+/* Canceled orders filter checkbox */
+.filter-checkbox {
+  display: flex;
+  align-items: flex-end;
+}
+
+.filter-checkbox label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid #dedede;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #171717;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.filter-checkbox label:hover {
+  border-color: #C9232D;
+  background: #fffafa;
+}
+
+.filter-checkbox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #C9232D;
+  cursor: pointer;
+  flex-shrink: 0;
+}

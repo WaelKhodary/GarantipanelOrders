@@ -1,3 +1,4 @@
+
 import { supabase } from "./supabase-client.js";
 
 const PAGE_SIZE = 25;
@@ -53,6 +54,10 @@ function showMessage(message, warning = false) {
   element.classList.remove("hidden");
 }
 
+function getShowCancelled() {
+  return $("#filter-show-cancelled").checked;
+}
+
 async function loadOrdersSummary() {
   const customer = $("#filter-customer").value.trim();
   const panelType = $("#filter-panel").value.trim();
@@ -65,7 +70,8 @@ async function loadOrdersSummary() {
     p_panel_type: panelType || null,
     p_project: project,
     p_date_from: dateFrom,
-    p_date_to: dateTo
+    p_date_to: dateTo,
+    p_show_cancelled: getShowCancelled()
   });
 
   if (error) {
@@ -85,13 +91,14 @@ async function loadOrdersSummary() {
 }
 
 async function loadOrders() {
-    loadOrdersSummary();
   const tableBody = $("#orders-table-body");
 
   tableBody.innerHTML =
     '<tr><td colspan="8" class="table-message">Loading orders...</td></tr>';
 
   $("#orders-count").textContent = "Loading...";
+
+  const showCancelled = getShowCancelled();
 
   let query = supabase
     .from("orders")
@@ -106,12 +113,18 @@ async function loadOrders() {
   const dateFrom = $("#filter-date-from").value;
   const dateTo = $("#filter-date-to").value;
 
+  if (!showCancelled) {
+    query = query.eq("is_cancelled", false);
+  }
+
   if (customer) {
     query = query.ilike("customer_name", `%${customer}%`);
   }
-if (project) {
-  query = query.ilike("project", `%${project}%`);
-}
+
+  if (project) {
+    query = query.ilike("project", `%${project}%`);
+  }
+
   if (panelType) {
     query = query.ilike("panel_type", `%${panelType}%`);
   }
@@ -151,6 +164,7 @@ if (project) {
   totalOrders = count || 0;
 
   $("#orders-message").classList.add("hidden");
+
   $("#orders-count").textContent =
     `${totalOrders.toLocaleString("en-US")} orders found`;
 
@@ -190,6 +204,8 @@ if (project) {
 
   $("#previous-page").disabled = currentPage === 0;
   $("#next-page").disabled = last >= totalOrders;
+
+  await loadOrdersSummary();
 }
 
 $("#filter-form").addEventListener("submit", (event) => {
@@ -200,6 +216,11 @@ $("#filter-form").addEventListener("submit", (event) => {
 
 $("#clear-filters").addEventListener("click", () => {
   $("#filter-form").reset();
+  currentPage = 0;
+  loadOrders();
+});
+
+$("#filter-show-cancelled").addEventListener("change", () => {
   currentPage = 0;
   loadOrders();
 });

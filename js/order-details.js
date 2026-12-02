@@ -3,6 +3,8 @@ import { supabase } from "./supabase-client.js";
 
 const $ = (selector) => document.querySelector(selector);
 
+let currentOrder = null;
+
 const formatNumber = (value) => {
   if (value === null || value === undefined || value === "") {
     return "—";
@@ -22,6 +24,15 @@ const formatDate = (value) => {
     ? "—"
     : date.toLocaleDateString("en-GB");
 };
+
+const escapeHtml = (value) =>
+  String(value ?? "—").replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
 
 function setText(id, value) {
   const element = document.getElementById(id);
@@ -70,18 +81,21 @@ function displayOrder(order) {
 
   // Panel Specifications
   setText("panel-type", order.panel_type);
+
   setText(
     "panel-thickness",
     order.panel_thickness == null
       ? "—"
       : `${formatNumber(order.panel_thickness)} mm`
   );
+
   setText(
     "density",
     order.density == null
       ? "—"
       : `${formatNumber(order.density)} kg/m³`
   );
+
   setText("chemical-type", order.chemical_typ);
   setText("upper-sac", order.upper_sac);
   setText("upper-color", order.upper_color);
@@ -95,6 +109,7 @@ function displayOrder(order) {
       ? "—"
       : `${formatNumber(order.total_meter)} m²`
   );
+
   setText("unit-price", formatNumber(order.unit_price));
   setText("currency-code", order.currency_code);
 
@@ -110,6 +125,252 @@ function displayOrder(order) {
 
   // Order status
   $("#order-status").innerHTML = getStatus(order);
+}
+
+function printOrder() {
+  if (!currentOrder) {
+    alert("Order information is not available yet.");
+    return;
+  }
+
+  const printWindow = window.open("", "_blank");
+
+  if (!printWindow) {
+    alert("Please allow pop-ups for this website to print the order.");
+    return;
+  }
+
+  const order = currentOrder;
+
+  const status = order.is_cancelled
+    ? "İptal Edildi"
+    : order.finished
+      ? "Tamamlandı"
+      : order.confirmed
+        ? "Onaylandı"
+        : "Beklemede";
+
+  const yesNo = (value) => value ? "Evet" : "Hayır";
+
+  const detail = (label, value) => `
+    <div class="detail-item">
+      <span>${escapeHtml(label)}</span>
+      <strong>${escapeHtml(value)}</strong>
+    </div>
+  `;
+
+  const section = (title, items) => `
+    <section class="details-section">
+      <h2>${escapeHtml(title)}</h2>
+      <div class="details-grid">
+        ${items.join("")}
+      </div>
+    </section>
+  `;
+
+  const html = `
+    <!doctype html>
+    <html lang="tr">
+    <head>
+      <meta charset="UTF-8">
+      <base href="${escapeHtml(window.location.href)}">
+      <title>Sipariş ${escapeHtml(order.order_number)}</title>
+
+      <style>
+        @page {
+          size: A4 portrait;
+          margin: 13mm;
+        }
+
+        * {
+          box-sizing: border-box;
+        }
+
+        body {
+          font-family: Arial, sans-serif;
+          color: #171717;
+          margin: 0;
+          font-size: 11px;
+        }
+
+        .header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          border-bottom: 3px solid #C9232D;
+          padding-bottom: 13px;
+          margin-bottom: 18px;
+        }
+
+        .logo {
+          width: 190px;
+          max-height: 65px;
+          object-fit: contain;
+        }
+
+        .report-title {
+          text-align: right;
+        }
+
+        h1 {
+          font-size: 21px;
+          margin: 0 0 6px;
+        }
+
+        .report-title p {
+          color: #777;
+          margin: 0;
+          font-size: 10px;
+        }
+
+        .status {
+          display: inline-block;
+          margin-top: 7px;
+          padding: 5px 10px;
+          border: 1px solid #ccc;
+          border-radius: 4px;
+          font-weight: bold;
+        }
+
+        .details-section {
+          margin-bottom: 15px;
+          break-inside: avoid;
+        }
+
+        .details-section h2 {
+          font-size: 13px;
+          margin: 0 0 9px;
+          padding: 8px 10px;
+          background: #f0f0f0 !important;
+          border-left: 4px solid #C9232D;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+
+        .details-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 9px;
+        }
+
+        .detail-item {
+          border: 1px solid #ddd;
+          border-radius: 4px;
+          padding: 8px;
+          min-height: 48px;
+        }
+
+        .detail-item span {
+          display: block;
+          color: #777;
+          font-size: 9px;
+          margin-bottom: 5px;
+        }
+
+        .detail-item strong {
+          font-size: 11px;
+          overflow-wrap: anywhere;
+        }
+
+        .footer {
+          border-top: 1px solid #ddd;
+          padding-top: 9px;
+          margin-top: 18px;
+          text-align: right;
+          font-size: 9px;
+          color: #777;
+        }
+      </style>
+    </head>
+
+    <body>
+
+      <div class="header">
+        <img
+          class="logo"
+          src="./garantipanel-logo.png"
+          alt="Garantipanel"
+        >
+
+        <div class="report-title">
+          <h1>Sipariş Detay Raporu</h1>
+          <p>Sipariş No: ${escapeHtml(order.order_number)}</p>
+          <p>Rapor Tarihi: ${escapeHtml(new Date().toLocaleString("tr-TR"))}</p>
+          <span class="status">${escapeHtml(status)}</span>
+        </div>
+      </div>
+
+      ${section("Sipariş Genel Bilgileri", [
+        detail("Sipariş Numarası", order.order_number),
+        detail("Sipariş Tarihi", formatDate(order.order_date)),
+        detail("Müşteri", order.customer_name),
+        detail("Proje", order.project),
+        detail("Şehir", order.city),
+        detail("İl / Bölge", order.state),
+        detail("Pro Marka", order.pro_marka)
+      ])}
+
+      ${section("Panel Özellikleri", [
+        detail("Panel Tipi", order.panel_type),
+        detail("Panel Kalınlığı", order.panel_thickness == null
+          ? "—" : `${formatNumber(order.panel_thickness)} mm`),
+        detail("Yoğunluk", order.density == null
+          ? "—" : `${formatNumber(order.density)} kg/m³`),
+        detail("Kimyasal Tipi", order.chemical_typ),
+        detail("Üst Sac", order.upper_sac),
+        detail("Alt Sac", order.lower_sac),
+        detail("Üst Sac Rengi", order.upper_color),
+        detail("Alt Sac Rengi", order.lower_color)
+      ])}
+
+      ${section("Miktar ve Fiyat Bilgileri", [
+        detail("Toplam Miktar", order.total_meter == null
+          ? "—" : `${formatNumber(order.total_meter)} m²`),
+        detail("Birim Fiyat", formatNumber(order.unit_price)),
+        detail("Para Birimi", order.currency_code)
+      ])}
+
+      ${section("Üretim ve Sevkiyat", [
+        detail("Tamamlandı", yesNo(order.finished)),
+        detail("Toplam Üretim", order.total_production == null
+          ? "—" : `${formatNumber(order.total_production)} m²`),
+        detail("Toplam Sevkiyat", order.total_shipping == null
+          ? "—" : `${formatNumber(order.total_shipping)} m²`)
+      ])}
+
+      ${section("Onay Bilgileri", [
+        detail("Onaylandı", yesNo(order.confirmed)),
+        detail("Onay Tarihi", formatDate(order.confirmation_date)),
+        detail("İptal Edildi", yesNo(order.is_cancelled))
+      ])}
+
+      <div class="footer">
+        GarantiPanel - Sipariş Yönetimi
+      </div>
+
+    </body>
+    </html>
+  `;
+
+  printWindow.document.open();
+  printWindow.document.write(html);
+  printWindow.document.close();
+
+  const logo = printWindow.document.querySelector(".logo");
+
+  const startPrint = () => {
+    setTimeout(() => {
+      printWindow.focus();
+      printWindow.print();
+    }, 400);
+  };
+
+  if (logo.complete) {
+    startPrint();
+  } else {
+    logo.onload = startPrint;
+    logo.onerror = startPrint;
+  }
 }
 
 async function loadOrder() {
@@ -165,10 +426,14 @@ async function loadOrder() {
     return;
   }
 
+  currentOrder = order;
+
   $("#order-message").classList.add("hidden");
 
   displayOrder(order);
 }
+
+$("#print-order-button").addEventListener("click", printOrder);
 
 $("#logout-button").addEventListener("click", async () => {
   await supabase.auth.signOut();

@@ -76,9 +76,14 @@ function renderUsers(users) {
     row.appendChild(createCell(user.full_name));
     row.appendChild(createCell(user.email));
 
-    const roleName = user.role === "manager"
-      ? "Yönetici"
-      : "Kullanıcı";
+    const roleNames = {
+  manager: "Yönetici",
+  ceo: "CEO",
+  planner: "Planlama Sorumlusu",
+  user: "Kullanıcı"
+};
+
+const roleName = roleNames[user.role] || "Bilinmeyen Yetki";
 
     row.appendChild(createCell(roleName));
 
@@ -163,7 +168,7 @@ userForm.addEventListener("submit", async event => {
     return;
   }
 
-  if (!["manager", "user"].includes(role)) {
+ if (!["manager", "ceo", "planner", "user"].includes(role)) {
     showMessage("Geçersiz kullanıcı rolü.", "error");
     return;
   }

@@ -718,3 +718,444 @@ body,
   cursor: pointer;
   flex-shrink: 0;
 }
+
+/* =========================================
+   PRODUCTION PLANNING BOARD
+========================================= */
+
+.planning-content {
+  max-width: 1500px;
+}
+
+.planning-heading {
+  margin-bottom: 24px;
+}
+
+.planning-summary {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.planning-filter-panel,
+.planning-queue-panel {
+  margin-bottom: 22px;
+}
+
+.planning-filter-heading,
+.planning-queue-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.planning-filter-heading h2,
+.planning-queue-heading h2 {
+  font: 700 19px Manrope, sans-serif;
+  margin: 0 0 6px;
+}
+
+.planning-search input {
+  width: 100%;
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 0 14px;
+  background: #fff;
+  color: var(--ink);
+  outline: none;
+}
+
+.planning-search input:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(201, 35, 45, 0.10);
+}
+
+.planning-search-note {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 10px 0 0;
+}
+
+.planning-queue {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.planning-loading,
+.planning-empty {
+  text-align: center;
+  padding: 38px 18px;
+  color: var(--muted);
+  font-size: 14px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+}
+
+
+/* ORDER CARD */
+
+.planning-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.planning-card:hover {
+  border-color: #d7a0a4;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.planning-card-main {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) 48px;
+  gap: 18px;
+  align-items: center;
+  padding: 19px 20px;
+}
+
+
+/* POSITION */
+
+.planning-position {
+  min-height: 65px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: #f7eeee;
+  border: 1px solid #f0d5d7;
+  border-radius: 10px;
+}
+
+.planning-position span {
+  color: #777;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.planning-position strong {
+  color: var(--red);
+  font: 800 25px Manrope, sans-serif;
+  line-height: 1;
+}
+
+
+/* ORDER SUMMARY */
+
+.planning-order-summary {
+  min-width: 0;
+}
+
+.planning-order-title {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 14px;
+}
+
+.planning-order-title strong {
+  font-size: 15px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.planning-order-title span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.planning-order-meta {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.planning-order-meta div {
+  min-width: 0;
+}
+
+.planning-order-meta span,
+.planning-readonly-fields span {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-bottom: 5px;
+}
+
+.planning-order-meta strong,
+.planning-readonly-fields strong {
+  display: block;
+  font-size: 12px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+
+/* MOVE ARROWS */
+
+.planning-move-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+}
+
+.planning-arrow-button {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #dedede;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--red);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.planning-arrow-button:hover:not(:disabled) {
+  background: #fbe9ea;
+  border-color: var(--red);
+}
+
+.planning-arrow-button:disabled {
+  color: #bbb;
+  background: #f5f5f5;
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.planning-readonly-icon {
+  font-size: 20px;
+  color: var(--muted);
+}
+
+
+/* PLANNING EDIT FIELDS */
+
+.planning-edit-fields {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.8fr) minmax(220px, 1.5fr) auto;
+  align-items: end;
+  gap: 12px;
+  padding: 15px 20px;
+  background: #fafafa;
+  border-top: 1px solid var(--line);
+}
+
+.planning-edit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.planning-edit-field label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #555;
+}
+
+.planning-edit-field input {
+  width: 100%;
+  min-width: 0;
+  height: 39px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--ink);
+  outline: none;
+  font-size: 12px;
+}
+
+.planning-edit-field input:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(201, 35, 45, 0.08);
+}
+
+.planning-save-button {
+  min-height: 39px;
+}
+
+
+/* READ-ONLY PLANNING FIELDS */
+
+.planning-readonly-fields {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.8fr) minmax(220px, 1.5fr);
+  gap: 16px;
+  padding: 14px 20px;
+  background: #fafafa;
+  border-top: 1px solid var(--line);
+}
+
+
+/* EXPANDABLE ORDER DETAILS */
+
+.planning-details-toggle {
+  border-top: 1px solid var(--line);
+}
+
+.planning-details-toggle summary {
+  padding: 13px 20px;
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style-position: inside;
+}
+
+.planning-details-toggle summary:hover {
+  background: #fffafa;
+}
+
+.planning-details {
+  padding: 4px 20px 20px;
+}
+
+.planning-detail-section {
+  padding: 16px 0;
+  border-top: 1px solid #eeeeee;
+}
+
+.planning-detail-section h4 {
+  margin: 0 0 13px;
+  color: var(--ink);
+  font: 700 14px Manrope, sans-serif;
+}
+
+.planning-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px 20px;
+}
+
+.planning-detail-item {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.planning-detail-item span {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.planning-detail-item strong {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+  .planning-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .planning-order-meta {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 14px;
+  }
+
+  .planning-detail-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .planning-card-main {
+    grid-template-columns: 58px minmax(0, 1fr) 38px;
+    gap: 10px;
+    padding: 14px 12px;
+  }
+
+  .planning-position {
+    min-height: 58px;
+  }
+
+  .planning-position span {
+    font-size: 8px;
+  }
+
+  .planning-position strong {
+    font-size: 22px;
+  }
+
+  .planning-order-title strong {
+    font-size: 13px;
+  }
+
+  .planning-order-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .planning-arrow-button {
+    width: 33px;
+    height: 33px;
+  }
+
+  .planning-edit-fields {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+
+  .planning-readonly-fields {
+    grid-template-columns: 1fr;
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .planning-save-button {
+    width: 100%;
+  }
+
+  .planning-details-toggle summary {
+    padding: 13px 14px;
+  }
+
+  .planning-details {
+    padding: 4px 14px 15px;
+  }
+
+  .planning-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .planning-filter-heading {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 420px) {
+  .planning-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .planning-order-meta {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .planning-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}

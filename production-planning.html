@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#C9232D">
+
+  <title>Üretim Planlama | GarantiPanel</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./garantipanel-icon-512.png">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body class="app-page auth-pending">
+
+  <!-- HEADER -->
+  <header class="topbar">
+    <a href="./dashboard.html" class="brand-inline">
+      <img
+        src="./garantipanel-logo.png"
+        alt="GarantiPanel"
+        class="brand-logo"
+      >
+    </a>
+
+    <div class="topbar-actions">
+      <span class="welcome-name" id="welcome-name"></span>
+
+      <a href="./dashboard.html" class="button outline small-button">
+        Ana Sayfa
+      </a>
+
+      <button
+        type="button"
+        class="button outline small-button"
+        id="logout-button"
+      >
+        Çıkış Yap
+      </button>
+    </div>
+  </header>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="content planning-content">
+
+    <!-- PAGE TITLE -->
+    <div class="page-heading planning-heading">
+      <div>
+        <p class="eyebrow">GARANTİPANEL</p>
+        <h1>Üretim Planlama</h1>
+        <p class="page-description">
+          Onaylanmış ve üretimi tamamlanmamış siparişlerin üretim sıralaması
+        </p>
+      </div>
+
+      <span class="role-chip" id="planning-role">
+        PLANLAMA
+      </span>
+    </div>
+
+
+    <!-- SUMMARY -->
+    <section class="orders-summary planning-summary">
+
+      <div class="summary-card">
+        <span class="summary-label">BEKLEYEN SİPARİŞ</span>
+        <strong id="planning-count">—</strong>
+        <small>Üretim planındaki sipariş sayısı</small>
+      </div>
+
+      <div class="summary-card">
+        <span class="summary-label">TOPLAM SİPARİŞ</span>
+        <strong id="planning-total">—</strong>
+        <small>Toplam sipariş miktarı (m²)</small>
+      </div>
+
+      <div class="summary-card">
+        <span class="summary-label">TOPLAM ÜRETİM</span>
+        <strong id="planning-production">—</strong>
+        <small>Üretilen toplam miktar (m²)</small>
+      </div>
+
+      <div class="summary-card">
+        <span class="summary-label">TOPLAM SEVKİYAT</span>
+        <strong id="planning-shipping">—</strong>
+        <small>Sevk edilen toplam miktar (m²)</small>
+      </div>
+
+    </section>
+
+
+    <!-- INFORMATION -->
+    <div class="notice planning-notice" id="planning-permission-message">
+      Üretim sırası yukarıdan aşağıya doğru takip edilir.
+      İlk sıradaki sipariş öncelikli üretim siparişidir.
+    </div>
+
+
+    <!-- SEARCH -->
+    <section class="panel planning-filter-panel">
+
+      <div class="planning-filter-heading">
+        <div>
+          <h2>Sipariş Ara</h2>
+          <p class="muted">
+            Sipariş numarası, müşteri, proje veya panel bilgisine göre arama
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="button outline small-button"
+          id="refresh-planning-button"
+        >
+          ↻ Yenile
+        </button>
+      </div>
+
+      <div class="planning-search">
+        <input
+          type="search"
+          id="planning-search"
+          placeholder="Sipariş, müşteri, proje, panel..."
+          autocomplete="off"
+        >
+      </div>
+
+      <p class="planning-search-note hidden" id="planning-search-note">
+        Arama yaparken üretim sırası değiştirme devre dışıdır.
+      </p>
+
+    </section>
+
+
+    <!-- QUEUE -->
+    <section class="panel planning-queue-panel">
+
+      <div class="planning-queue-heading">
+        <div>
+          <h2>Üretim Sıralaması</h2>
+          <p class="muted" id="planning-result-count">
+            Siparişler yükleniyor...
+          </p>
+        </div>
+      </div>
+
+      <div id="planning-message" class="notice hidden"></div>
+
+      <div id="planning-queue" class="planning-queue">
+
+        <div class="planning-loading">
+          Siparişler yükleniyor...
+        </div>
+
+      </div>
+
+    </section>
+
+    <p class="footnote">
+      GarantiPanel - Üretim Planlama Sistemi
+    </p>
+
+  </main>
+
+
+  <!-- AUTHENTICATION -->
+  <script type="module" src="./js/guard.js"></script>
+
+  <!-- PLANNING PAGE -->
+  <script type="module" src="./js/production-planning.js"></script>
+
+</body>
+</html>

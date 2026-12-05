@@ -21,21 +21,36 @@ async function protectPage() {
       .eq("user_id", session.user.id)
       .maybeSingle();
 
+    // Allow only valid, active application roles.
+    const allowedRoles = ["manager", "planner", "ceo", "user"];
+
     if (
       profileError ||
       !profile ||
       !profile.is_active ||
-      !["manager", "user"].includes(profile.role)
+      !allowedRoles.includes(profile.role)
     ) {
       await supabase.auth.signOut();
       window.location.replace("./index.html");
       return;
     }
 
-    // Administration is restricted to managers.
+    // Check the permissions required by the current page.
     const requiredRole = document.body.dataset.requiredRole;
 
-    if (requiredRole === "manager" && profile.role !== "manager") {
+    const pagePermissions = {
+      manager: ["manager"],
+      planning: ["manager", "planner", "ceo"],
+      ceo: ["manager", "ceo"]
+    };
+
+    if (
+      requiredRole &&
+      (
+        !pagePermissions[requiredRole] ||
+        !pagePermissions[requiredRole].includes(profile.role)
+      )
+    ) {
       window.location.replace("./dashboard.html");
       return;
     }

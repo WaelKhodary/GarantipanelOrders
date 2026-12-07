@@ -39,10 +39,10 @@ async function protectPage() {
     const requiredRole = document.body.dataset.requiredRole;
 
     const pagePermissions = {
-      manager: ["manager"],
-      planning: ["manager", "planner", "ceo"],
-      ceo: ["manager", "ceo"]
-    };
+  manager: ["manager"],
+  planning: ["manager", "ceo", "planner", "user"],
+  ceo: ["manager", "ceo"]
+};
 
     if (
       requiredRole &&

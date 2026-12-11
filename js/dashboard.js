@@ -14,6 +14,8 @@ const roleNames = {
   user: "USER"
 };
 
+$("#role-chip").textContent = roleNames[profile.role];
+
 async function startDashboard() {
   const { data: { session }, error: sessionError } =
     await supabase.auth.getSession();

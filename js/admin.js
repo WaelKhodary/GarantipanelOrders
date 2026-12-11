@@ -196,10 +196,10 @@ userForm.addEventListener("submit", async event => {
   } catch (error) {
     console.error("User creation error:", error);
 
-    showMessage(
-      "Kullanıcı hesabı oluşturulamadı. Bilgileri kontrol edip tekrar deneyin.",
-      "error"
-    );
+   showMessage(
+  `Kullanıcı hesabı oluşturulamadı: ${error.message}`,
+  "error"
+);
 
   } finally {
     createUserButton.disabled = false;

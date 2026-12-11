@@ -18,7 +18,7 @@ async function getActiveProfile(userId) {
     .maybeSingle();
 
   if (error) throw error;
-  if (!data || !data.is_active || !["manager", "user"].includes(data.role)) {
+  if (!data || !data.is_active || !["manager", "ceo", "planner", "user"].includes(data.role)) {
     throw new Error("Your account is not authorised. Please contact the system manager.");
   }
   return data;

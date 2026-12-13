@@ -14,8 +14,6 @@ const roleNames = {
   user: "USER"
 };
 
-$("#role-chip").textContent = roleNames[profile.role];
-
 async function startDashboard() {
   const { data: { session }, error: sessionError } =
     await supabase.auth.getSession();
@@ -44,6 +42,7 @@ async function startDashboard() {
     return;
   }
 
+  // Display authenticated user information.
   $("#welcome-name").textContent =
     profile.full_name || session.user.email;
 
@@ -60,6 +59,8 @@ async function startDashboard() {
     .select("order_number,total_meter,total_production,total_shipping");
 
   if (ordersError) {
+    console.error("Orders loading error:", ordersError);
+
     $("#dashboard-message").textContent =
       "Your account is active, but the orders summary could not be loaded. Please check the database policies.";
 
@@ -82,6 +83,7 @@ async function startDashboard() {
       : "Your account is connected. No orders have been imported yet.";
   }
 
+  // Logout.
   $("#logout-button").addEventListener("click", async () => {
     await supabase.auth.signOut();
     window.location.replace("./index.html");
@@ -89,6 +91,6 @@ async function startDashboard() {
 }
 
 startDashboard().catch((error) => {
-  console.error(error);
+  console.error("Dashboard initialization error:", error);
   window.location.replace("./index.html");
 });

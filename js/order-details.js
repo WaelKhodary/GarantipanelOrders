@@ -127,6 +127,187 @@ function displayOrder(order) {
   $("#order-status").innerHTML = getStatus(order);
 }
 
+// =========================================
+// PANEL LENGTHS AND ACCESSORIES
+// =========================================
+
+function renderTableMessage(container, message) {
+  container.innerHTML = `
+    <div class="details-table-message">
+      ${escapeHtml(message)}
+    </div>
+  `;
+}
+
+function renderPanels(panels) {
+  const container = $("#panels-content");
+
+  if (!panels.length) {
+    renderTableMessage(container, "Bu sipariş için panel uzunluğu kaydı bulunamadı.");
+    return;
+  }
+
+  const totalQty = panels.reduce(
+    (total, panel) => total + Number(panel.qty || 0),
+    0
+  );
+
+  container.innerHTML = `
+    <div class="details-table-summary">
+      <span>Toplam kayıt</span>
+      <strong>${panels.length}</strong>
+      <span>Toplam panel adedi</span>
+      <strong>${formatNumber(totalQty)}</strong>
+    </div>
+
+    <div class="table-scroll details-table-scroll">
+      <table class="orders-table details-data-table">
+        <thead>
+          <tr>
+            <th>Panel Uzunluğu (mm)</th>
+            <th class="numeric">Adet</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${panels.map(panel => `
+            <tr>
+              <td>${formatNumber(panel.length)}</td>
+              <td class="numeric">${formatNumber(panel.qty)}</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderAccessories(accessories) {
+  const container = $("#accessories-content");
+
+  if (!accessories.length) {
+    renderTableMessage(container, "Bu sipariş için aksesuar kaydı bulunamadı.");
+    return;
+  }
+
+  container.innerHTML = `
+    <div class="details-table-summary">
+      <span>Toplam aksesuar kaydı</span>
+      <strong>${accessories.length}</strong>
+    </div>
+
+    <div class="table-scroll details-table-scroll">
+      <table class="orders-table details-data-table">
+        <thead>
+          <tr>
+            <th>Ürün Tipi</th>
+            <th>Birim</th>
+            <th class="numeric">Miktar</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${accessories.map(item => `
+            <tr>
+              <td>${escapeHtml(item.pro_typ)}</td>
+              <td>${escapeHtml(item.unite)}</td>
+              <td class="numeric">${formatNumber(item.qty)}</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+async function loadPanels() {
+  const container = $("#panels-content");
+
+  renderTableMessage(container, "Panel bilgileri yükleniyor...");
+
+  const { data, error } = await supabase
+    .from("order_panels")
+    .select("length, qty")
+    .eq("order_number", currentOrder.order_number)
+    .order("length", { ascending: true });
+
+  if (error) {
+    console.error("Panel loading error:", error);
+    renderTableMessage(container, "Panel bilgileri yüklenemedi. Tekrar açarak deneyebilirsiniz.");
+    return false;
+  }
+
+  renderPanels(data || []);
+  return true;
+}
+
+async function loadAccessories() {
+  const container = $("#accessories-content");
+
+  renderTableMessage(container, "Aksesuar bilgileri yükleniyor...");
+
+  const { data, error } = await supabase
+    .from("order_accessories")
+    .select("pro_typ, unite, qty")
+    .eq("order_number", currentOrder.order_number)
+    .order("id", { ascending: true });
+
+  if (error) {
+    console.error("Accessory loading error:", error);
+    renderTableMessage(container, "Aksesuar bilgileri yüklenemedi. Tekrar açarak deneyebilirsiniz.");
+    return false;
+  }
+
+  renderAccessories(data || []);
+  return true;
+}
+
+function setupDetailButtons() {
+  const panelsButton = $("#toggle-panels-button");
+  const accessoriesButton = $("#toggle-accessories-button");
+
+  const panelsContainer = $("#panels-container");
+  const accessoriesContainer = $("#accessories-container");
+
+  panelsButton.addEventListener("click", async () => {
+    const isOpening = panelsContainer.classList.contains("hidden");
+
+    panelsContainer.classList.toggle("hidden");
+
+    if (!isOpening) return;
+
+    if (panelsContainer.dataset.loaded === "true") return;
+
+    panelsButton.disabled = true;
+
+    const success = await loadPanels();
+
+    panelsButton.disabled = false;
+
+    if (success) {
+      panelsContainer.dataset.loaded = "true";
+    }
+  });
+
+  accessoriesButton.addEventListener("click", async () => {
+    const isOpening = accessoriesContainer.classList.contains("hidden");
+
+    accessoriesContainer.classList.toggle("hidden");
+
+    if (!isOpening) return;
+
+    if (accessoriesContainer.dataset.loaded === "true") return;
+
+    accessoriesButton.disabled = true;
+
+    const success = await loadAccessories();
+
+    accessoriesButton.disabled = false;
+
+    if (success) {
+      accessoriesContainer.dataset.loaded = "true";
+    }
+  });
+}
+
 function printOrder() {
   if (!currentOrder) {
     alert("Order information is not available yet.");
@@ -440,4 +621,5 @@ $("#logout-button").addEventListener("click", async () => {
   window.location.replace("./index.html");
 });
 
+setupDetailButtons();
 loadOrder();

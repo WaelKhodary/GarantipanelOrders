@@ -1159,3 +1159,226 @@ body,
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================
+   ORDER DETAILS - ENHANCED DESIGN
+========================================= */
+
+/* Main order detail sections */
+.details-section {
+  position: relative;
+  border: 1px solid #e5e5e5;
+  border-radius: 14px;
+  padding: 25px;
+  margin-bottom: 24px;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.035);
+  transition: box-shadow 0.2s ease;
+}
+
+.details-section:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.055);
+}
+
+.details-section .section-heading {
+  border-bottom: 1px solid #eeeeee;
+  margin-bottom: 22px;
+}
+
+.details-section .section-heading h2 {
+  font: 700 18px Manrope, sans-serif;
+  letter-spacing: -0.3px;
+}
+
+/* Detail fields */
+.details-grid {
+  gap: 18px;
+}
+
+.detail-item {
+  padding: 13px 15px;
+  background: #fafafa;
+  border: 1px solid #eeeeee;
+  border-radius: 9px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.detail-item:hover {
+  background: #fffafa;
+  border-color: #edc8cb;
+}
+
+.detail-item span {
+  font-size: 10px;
+  letter-spacing: 0.6px;
+}
+
+.detail-item strong {
+  font-size: 14px;
+}
+
+/* Panel and accessory action buttons */
+.details-action-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin: 5px 0 20px;
+}
+
+.details-action-buttons .button {
+  min-height: 58px;
+  border: 1px solid #e5c5c8;
+  border-radius: 11px;
+  background: #fffafa;
+  color: #171717;
+  font: 700 13px Manrope, sans-serif;
+  transition: all 0.2s ease;
+}
+
+.details-action-buttons .button:hover {
+  background: #C9232D;
+  color: #ffffff;
+  border-color: #C9232D;
+  box-shadow: 0 4px 12px rgba(201, 35, 45, 0.16);
+  transform: translateY(-2px);
+}
+
+.details-action-buttons .button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
+
+/* Expandable content sections */
+.details-subsection {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid #eeeeee;
+  border-radius: 11px;
+  background: #fafafa;
+  animation: detailsReveal 0.22s ease;
+}
+
+.details-subsection h3 {
+  margin: 0 0 17px;
+  color: #171717;
+  font: 700 15px Manrope, sans-serif;
+}
+
+@keyframes detailsReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Summary above detail tables */
+.details-table-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 12px 15px;
+  margin-bottom: 14px;
+  border-left: 3px solid #C9232D;
+  border-radius: 7px;
+  background: #ffffff;
+  font-size: 12px;
+}
+
+.details-table-summary span {
+  color: #777777;
+}
+
+.details-table-summary strong {
+  color: #C9232D;
+  font-size: 14px;
+  margin-right: 12px;
+}
+
+/* Panel and accessory tables */
+.details-table-scroll {
+  border: 1px solid #e5e5e5;
+  border-radius: 9px;
+  background: #ffffff;
+}
+
+.details-data-table {
+  min-width: 450px;
+  white-space: normal;
+}
+
+.details-data-table th {
+  background: #f2eeee;
+  color: #444444;
+  padding: 14px 16px;
+  font-size: 10px;
+}
+
+.details-data-table td {
+  padding: 13px 16px;
+  font-size: 13px;
+}
+
+.details-data-table tbody tr:nth-child(odd) {
+  background: #fafafa;
+}
+
+.details-data-table tbody tr:nth-child(even) {
+  background: #ffffff;
+}
+
+.details-data-table tbody tr:hover {
+  background: #fff0f1;
+}
+
+/* Empty and loading messages */
+.details-table-message {
+  padding: 25px 16px;
+  text-align: center;
+  border: 1px dashed #dddddd;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #777777;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Order details footer */
+.details-footer {
+  padding-top: 8px;
+}
+
+/* Responsive details page */
+@media (max-width: 600px) {
+  .details-section {
+    padding: 17px;
+    margin-bottom: 17px;
+  }
+
+  .details-action-buttons {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .details-action-buttons .button {
+    min-height: 50px;
+  }
+
+  .details-subsection {
+    padding: 13px;
+  }
+
+  .details-table-summary {
+    gap: 7px;
+  }
+
+  .details-data-table {
+    min-width: 450px;
+  }
+}

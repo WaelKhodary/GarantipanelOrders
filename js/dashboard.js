@@ -516,6 +516,61 @@ function renderMetalStock(data) {
 }
 
 /* =========================================
+   METAL WASTE / SAC FIRE ANALYSIS
+========================================= */
+
+function renderMetalWaste(data, year) {
+  const row = getRows(data)[0];
+
+  if (!row) {
+    setText("#metal-waste-year", year);
+    setText("#metal-waste-output", "—");
+    setText("#metal-waste-estimated", "—");
+    setText("#metal-waste-shipped", "—");
+    setText("#metal-waste-difference", "—");
+    setText("#metal-waste-percent", "—");
+    return;
+  }
+
+  const difference = Number(row.difference_m2) || 0;
+  const percentage = Number(row.difference_percent) || 0;
+
+  setText("#metal-waste-year", year);
+
+  setText(
+    "#metal-waste-output",
+    `${formatNumber(row.total_metal_output_m)} m`
+  );
+
+  setText(
+    "#metal-waste-estimated",
+    formatM2(row.estimated_panel_area_m2)
+  );
+
+  setText(
+    "#metal-waste-shipped",
+    formatM2(row.total_shipping_m2)
+  );
+
+  setText(
+    "#metal-waste-difference",
+    formatM2(difference)
+  );
+
+  setText(
+    "#metal-waste-percent",
+    `${formatDecimal(percentage)}%`
+  );
+
+  // Visual status of the difference.
+  const rateContainer = $(".metal-waste-rate");
+
+  if (rateContainer) {
+    rateContainer.classList.toggle("is-positive", difference > 0);
+    rateContainer.classList.toggle("is-negative", difference < 0);
+  }
+}
+/* =========================================
    LOAD STOCK DATA ONCE
 ========================================= */
 
@@ -574,6 +629,14 @@ async function loadYearData(year) {
   setLoading(true);
   showMessage(`${year} yılı raporları yükleniyor...`);
 
+  // Reset the Sac Fire section while loading.
+  setText("#metal-waste-year", year);
+  setText("#metal-waste-output", "Yükleniyor...");
+  setText("#metal-waste-estimated", "—");
+  setText("#metal-waste-shipped", "—");
+  setText("#metal-waste-difference", "—");
+  setText("#metal-waste-percent", "—");
+
   try {
     const [kpis, activity, chemicalMonthly, metalMonthly] =
       await Promise.all([
@@ -591,20 +654,47 @@ async function loadYearData(year) {
     renderChemicalChart(chemicalMonthly);
     renderMetalCharts(metalMonthly);
 
+    // Load Sac Fire analysis independently.
+    // A failure here must not stop the other dashboard reports.
+    try {
+      const metalWaste = await callRPC(
+        "get_dashboard_metal_waste",
+        { p_year: year }
+      );
+
+      if (requestId !== yearRequestId) return;
+
+      renderMetalWaste(metalWaste, year);
+
+    } catch (wasteError) {
+      console.error("Sac Fire analysis loading error:", wasteError);
+
+      if (requestId === yearRequestId) {
+        setText("#metal-waste-output", "Hata");
+        setText("#metal-waste-estimated", "—");
+        setText("#metal-waste-shipped", "—");
+        setText("#metal-waste-difference", "—");
+        setText("#metal-waste-percent", "Yüklenemedi");
+      }
+    }
+
+    if (requestId !== yearRequestId) return;
+
     showMessage(`${year} yılı raporları başarıyla yüklendi.`);
+
   } catch (error) {
     if (requestId !== yearRequestId) return;
 
     console.error("Year report loading error:", error);
 
     showMessage(`Raporlar yüklenemedi: ${error.message}`, true);
+
   } finally {
     if (requestId === yearRequestId) {
       setLoading(false);
     }
   }
 }
-
 /* =========================================
    ACTIONS
 ========================================= */

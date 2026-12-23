@@ -4,6 +4,8 @@ import { supabase } from "./supabase-client.js";
 const $ = (selector) => document.querySelector(selector);
 
 let currentOrder = null;
+let panelsLoaded = false;
+let accessoriesLoaded = false;
 
 const formatNumber = (value) => {
   if (value === null || value === undefined || value === "") {
@@ -227,7 +229,7 @@ async function loadPanels() {
     .from("order_panels")
     .select("length, qty")
     .eq("order_number", currentOrder.order_number)
-    .order("length", { ascending: true });
+    .order("length", { ascending: false });
 
   if (error) {
     console.error("Panel loading error:", error);
@@ -236,7 +238,8 @@ async function loadPanels() {
   }
 
   renderPanels(data || []);
-  return true;
+panelsLoaded = true;
+return true;
 }
 // ==========================================
 // PRODUCTION AND SHIPPING PANEL DETAILS
@@ -421,7 +424,8 @@ async function loadAccessories() {
   }
 
   renderAccessories(data || []);
-  return true;
+accessoriesLoaded = true;
+return true;
 }
 
 function setupDetailButtons() {

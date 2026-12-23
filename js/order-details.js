@@ -238,7 +238,171 @@ async function loadPanels() {
   renderPanels(data || []);
   return true;
 }
+// ==========================================
+// PRODUCTION AND SHIPPING PANEL DETAILS
+// ==========================================
 
+let productionPanelsLoaded = false;
+let shippingPanelsLoaded = false;
+
+function renderMovementPanels(rows, containerId, emptyMessage) {
+    const container = document.getElementById(containerId);
+
+    if (!rows || rows.length === 0) {
+        container.innerHTML = `
+            <p class="empty-message">${emptyMessage}</p>
+        `;
+        return;
+    }
+
+    // Combine quantities for identical panel lengths
+    const grouped = new Map();
+
+    rows.forEach(row => {
+        const length = Number(row.panel_length);
+        const qty = Number(row.qty) || 0;
+
+        const key = String(length);
+
+        if (!grouped.has(key)) {
+            grouped.set(key, {
+                panel_length: length,
+                qty: 0
+            });
+        }
+
+        grouped.get(key).qty += qty;
+    });
+
+    // Sort longest to shortest
+    const panels = Array.from(grouped.values())
+        .sort((a, b) => b.panel_length - a.panel_length);
+
+    const totalQty = panels.reduce((sum, panel) => sum + panel.qty, 0);
+
+    let html = `
+        <div class="table-responsive">
+            <table class="details-table">
+                <thead>
+                    <tr>
+                        <th>Panel Uzunluğu (mm)</th>
+                        <th>Adet</th>
+                    </tr>
+                </thead>
+                <tbody>
+    `;
+
+    panels.forEach(panel => {
+        html += `
+            <tr>
+                <td>${formatNumber(panel.panel_length)}</td>
+                <td>${formatNumber(panel.qty)}</td>
+            </tr>
+        `;
+    });
+
+    html += `
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th>Toplam</th>
+                        <th>${formatNumber(totalQty)}</th>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    `;
+
+    container.innerHTML = html;
+}
+
+
+// Load production panel details
+async function loadProductionPanels() {
+    const containerId = "production-panels-content";
+
+    const { data: records, error: recordsError } = await supabase
+        .from("production_records")
+        .select("production_id")
+        .eq("order_number", currentOrder.order_number);
+
+    if (recordsError) {
+        document.getElementById(containerId).textContent =
+            "Üretim kayıtları yüklenemedi: " + recordsError.message;
+        return;
+    }
+
+    if (!records || records.length === 0) {
+        renderMovementPanels([], containerId, "Bu sipariş için üretim kaydı bulunamadı.");
+        productionPanelsLoaded = true;
+        return;
+    }
+
+    const productionIds = records.map(row => row.production_id);
+
+    const { data: details, error: detailsError } = await supabase
+        .from("production_details")
+        .select("panel_length, qty")
+        .in("production_id", productionIds);
+
+    if (detailsError) {
+        document.getElementById(containerId).textContent =
+            "Üretim detayları yüklenemedi: " + detailsError.message;
+        return;
+    }
+
+    renderMovementPanels(
+        details || [],
+        containerId,
+        "Bu sipariş için üretim detayı bulunamadı."
+    );
+
+    productionPanelsLoaded = true;
+}
+
+
+// Load shipping panel details
+async function loadShippingPanels() {
+    const containerId = "shipping-panels-content";
+
+    const { data: records, error: recordsError } = await supabase
+        .from("shipping_records")
+        .select("shipping_id")
+        .eq("order_number", currentOrder.order_number);
+
+    if (recordsError) {
+        document.getElementById(containerId).textContent =
+            "Sevkiyat kayıtları yüklenemedi: " + recordsError.message;
+        return;
+    }
+
+    if (!records || records.length === 0) {
+        renderMovementPanels([], containerId, "Bu sipariş için sevkiyat kaydı bulunamadı.");
+        shippingPanelsLoaded = true;
+        return;
+    }
+
+    const shippingIds = records.map(row => row.shipping_id);
+
+    const { data: details, error: detailsError } = await supabase
+        .from("shipping_details")
+        .select("panel_length, qty")
+        .in("shipping_id", shippingIds);
+
+    if (detailsError) {
+        document.getElementById(containerId).textContent =
+            "Sevkiyat detayları yüklenemedi: " + detailsError.message;
+        return;
+    }
+
+    renderMovementPanels(
+        details || [],
+        containerId,
+        "Bu sipariş için sevkiyat detayı bulunamadı."
+    );
+
+    shippingPanelsLoaded = true;
+}
 async function loadAccessories() {
   const container = $("#accessories-content");
 
@@ -261,51 +425,89 @@ async function loadAccessories() {
 }
 
 function setupDetailButtons() {
-  const panelsButton = $("#toggle-panels-button");
-  const accessoriesButton = $("#toggle-accessories-button");
 
-  const panelsContainer = $("#panels-container");
-  const accessoriesContainer = $("#accessories-container");
+    // Ordered panels
+    document.getElementById("toggle-panels-button")
+        .addEventListener("click", async () => {
 
-  panelsButton.addEventListener("click", async () => {
-    const isOpening = panelsContainer.classList.contains("hidden");
+            const container = document.getElementById("panels-container");
+            const button = document.getElementById("toggle-panels-button");
 
-    panelsContainer.classList.toggle("hidden");
+            container.classList.toggle("hidden");
 
-    if (!isOpening) return;
+            if (!container.classList.contains("hidden")) {
+                button.textContent = "📏 Sipariş Panellerini Gizle";
 
-    if (panelsContainer.dataset.loaded === "true") return;
+                if (!panelsLoaded) {
+                    await loadPanels();
+                }
+            } else {
+                button.textContent = "📏 Sipariş Panelleri";
+            }
+        });
 
-    panelsButton.disabled = true;
 
-    const success = await loadPanels();
+    // Production panels
+    document.getElementById("toggle-production-panels-button")
+        .addEventListener("click", async () => {
 
-    panelsButton.disabled = false;
+            const container = document.getElementById("production-panels-container");
+            const button = document.getElementById("toggle-production-panels-button");
 
-    if (success) {
-      panelsContainer.dataset.loaded = "true";
-    }
-  });
+            container.classList.toggle("hidden");
 
-  accessoriesButton.addEventListener("click", async () => {
-    const isOpening = accessoriesContainer.classList.contains("hidden");
+            if (!container.classList.contains("hidden")) {
+                button.textContent = "🏭 Üretilen Panelleri Gizle";
 
-    accessoriesContainer.classList.toggle("hidden");
+                if (!productionPanelsLoaded) {
+                    await loadProductionPanels();
+                }
+            } else {
+                button.textContent = "🏭 Üretilen Paneller";
+            }
+        });
 
-    if (!isOpening) return;
 
-    if (accessoriesContainer.dataset.loaded === "true") return;
+    // Shipping panels
+    document.getElementById("toggle-shipping-panels-button")
+        .addEventListener("click", async () => {
 
-    accessoriesButton.disabled = true;
+            const container = document.getElementById("shipping-panels-container");
+            const button = document.getElementById("toggle-shipping-panels-button");
 
-    const success = await loadAccessories();
+            container.classList.toggle("hidden");
 
-    accessoriesButton.disabled = false;
+            if (!container.classList.contains("hidden")) {
+                button.textContent = "🚚 Sevk Edilen Panelleri Gizle";
 
-    if (success) {
-      accessoriesContainer.dataset.loaded = "true";
-    }
-  });
+                if (!shippingPanelsLoaded) {
+                    await loadShippingPanels();
+                }
+            } else {
+                button.textContent = "🚚 Sevk Edilen Paneller";
+            }
+        });
+
+
+    // Accessories
+    document.getElementById("toggle-accessories-button")
+        .addEventListener("click", async () => {
+
+            const container = document.getElementById("accessories-container");
+            const button = document.getElementById("toggle-accessories-button");
+
+            container.classList.toggle("hidden");
+
+            if (!container.classList.contains("hidden")) {
+                button.textContent = "🔩 Aksesuarları Gizle";
+
+                if (!accessoriesLoaded) {
+                    await loadAccessories();
+                }
+            } else {
+                button.textContent = "🔩 Aksesuarlar";
+            }
+        });
 }
 
 function printOrder() {

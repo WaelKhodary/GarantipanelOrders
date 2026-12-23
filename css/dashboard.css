@@ -401,3 +401,48 @@
     display: none !important;
   }
 }
+.metal-stock-summary {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.metal-stock-summary-item {
+  min-width: 145px;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+.metal-stock-summary-item span {
+  display: block;
+  color: #737D89;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.metal-stock-summary-item strong {
+  color: #252a31;
+  font-size: 19px;
+  font-weight: 750;
+}
+
+@media (max-width: 600px) {
+  .metal-stock-summary {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .metal-stock-summary-item {
+    flex: 1;
+    min-width: 125px;
+  }
+}
+
+@media print {
+  .metal-stock-summary-item {
+    border: 1px solid #ddd;
+  }
+}

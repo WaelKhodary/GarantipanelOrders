@@ -421,6 +421,22 @@ function renderChemicalChart(data) {
 function renderMetalCharts(data) {
   const rows = getRows(data);
 
+  // Annual purchases and consumption.
+  const annualPurchased = rows.reduce(
+    (sum, row) => sum + Number(row.purchased_kg || 0), 0
+  );
+
+  const annualConsumed = rows.reduce(
+    (sum, row) => sum + Number(row.consumed_kg || 0), 0
+  );
+
+  setText("#metal-year-purchased", formatKg(annualPurchased));
+  setText("#metal-year-consumed", formatKg(annualConsumed));
+
+  setText("#metal-year-purchased-label", `${currentYear} Satın Alınan`);
+  setText("#metal-year-consumed-label", `${currentYear} Tüketilen`);
+
+  // Monthly weight chart.
   renderBarChart(
     "#metal-kg-chart",
     rows,
@@ -439,6 +455,7 @@ function renderMetalCharts(data) {
     { label: "Monthly metal purchases and consumption in kilograms" }
   );
 
+  // Monthly meter chart.
   renderBarChart(
     "#metal-meter-chart",
     rows,

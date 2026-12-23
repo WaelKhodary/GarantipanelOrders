@@ -188,6 +188,7 @@ function initializeYearSelector() {
    KPI CARDS
 ========================================= */
 
+
 function renderKPIs(data) {
   const kpi = getRows(data)[0] || {};
 
@@ -207,23 +208,13 @@ function renderKPIs(data) {
     `${formatDecimal(kpi.shipping_rate)}%`
   );
 
-  // Only display active area if the KPI RPC actually returns it.
-  if (kpi.active_area !== undefined) {
-    setText("#stat-active-area", formatM2(kpi.active_area));
-  } else if (kpi.active_order_m2 !== undefined) {
-    setText("#stat-active-area", formatM2(kpi.active_order_m2));
-  } else {
-    setText("#stat-active-area", "—");
-  }
+  // Active production workload is loaded separately.
+  // Do not overwrite its value when changing the reporting year.
 
   setText("#kpi-period", String(currentYear));
 }
 
-
-
 async function loadActiveArea() {
-  if (activeAreaLoaded) return;
-
   try {
     const result = await callRPC("get_dashboard_active_area");
 
@@ -237,6 +228,7 @@ async function loadActiveArea() {
     setText("#stat-active-area", "Hata");
   }
 }
+
 
 /* =========================================
    SVG CHART ENGINE

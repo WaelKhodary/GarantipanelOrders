@@ -223,6 +223,19 @@ function renderAccessories(accessories) {
 async function loadPanels() {
   const container = $("#panels-content");
 
+  console.log("1. loadPanels() started");
+  console.log("2. Current order:", currentOrder);
+
+  if (!container) {
+    console.error("ERROR: panels-content element not found");
+    return false;
+  }
+
+  if (!currentOrder) {
+    console.error("ERROR: currentOrder is null");
+    return false;
+  }
+
   renderTableMessage(container, "Panel bilgileri yükleniyor...");
 
   const { data, error } = await supabase
@@ -231,15 +244,24 @@ async function loadPanels() {
     .eq("order_number", currentOrder.order_number)
     .order("length", { ascending: false });
 
+  console.log("3. Supabase panel data:", data);
+  console.log("4. Supabase panel error:", error);
+
   if (error) {
     console.error("Panel loading error:", error);
-    renderTableMessage(container, "Panel bilgileri yüklenemedi. Tekrar açarak deneyebilirsiniz.");
+    renderTableMessage(container, error.message);
     return false;
   }
 
+  console.log("5. Number of panel rows:", data?.length);
+
   renderPanels(data || []);
-panelsLoaded = true;
-return true;
+
+  panelsLoaded = true;
+
+  console.log("6. Panel rendering completed");
+
+  return true;
 }
 // ==========================================
 // PRODUCTION AND SHIPPING PANEL DETAILS

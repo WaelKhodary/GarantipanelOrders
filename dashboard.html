@@ -294,6 +294,63 @@
         </table>
       </div>
     </section>
+    </section>
+
+  <!-- METAL WASTE ANALYSIS -->
+  <section class="dashboard-section metal-waste-section">
+
+    <div class="dashboard-section-heading">
+      <div>
+        <p class="eyebrow">METAL VERİMLİLİK ANALİZİ</p>
+        <h2>Sac Fire Analizi</h2>
+        <p class="muted">
+          Metal tüketimi ile sevkiyat alanı karşılaştırması ·
+          <span id="metal-waste-year">—</span>
+        </p>
+      </div>
+
+      <div class="metal-waste-rate">
+        <span>Sac Fire Oranı</span>
+        <strong id="metal-waste-percent">—</strong>
+      </div>
+    </div>
+
+    <div class="metal-waste-grid">
+
+      <article class="stat-card metal-waste-card">
+        <span class="stat-label">Sac Çıkışı</span>
+        <strong id="metal-waste-output">—</strong>
+        <span class="stat-hint">Metre (m)</span>
+      </article>
+
+      <article class="stat-card metal-waste-card">
+        <span class="stat-label">Tahmini Panel Alanı</span>
+        <strong id="metal-waste-estimated">—</strong>
+        <span class="stat-hint">m² · Sac çıkışı ÷ 2</span>
+      </article>
+
+      <article class="stat-card metal-waste-card">
+        <span class="stat-label">Sevkiyat Alanı</span>
+        <strong id="metal-waste-shipped">—</strong>
+        <span class="stat-hint">m² · Gerçek sevkiyat</span>
+      </article>
+
+      <article class="stat-card metal-waste-card">
+        <span class="stat-label">Alan Farkı</span>
+        <strong id="metal-waste-difference">—</strong>
+        <span class="stat-hint">m² · Tahmini alan − sevkiyat</span>
+      </article>
+
+    </div>
+
+    <div class="metal-waste-note">
+      <strong>Hesaplama yöntemi:</strong>
+      Sac Fire Oranı = (Tahmini Panel Alanı − Sevkiyat Alanı)
+      ÷ Tahmini Panel Alanı × 100.
+      Bu gösterge üretim ve sevkiyat zaman farklarını da içerebilir;
+      doğrudan fiziksel hurda miktarını ifade etmez.
+    </div>
+
   </section>
 
   <!-- CURRENT CHEMICAL STOCK -->

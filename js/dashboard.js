@@ -589,20 +589,42 @@ function renderMetalStock(data) {
    LOAD ALL-HISTORY STOCK DATA
 ========================================= */
 
+
 async function loadStockData() {
   if (stockLoaded) return;
 
-  const [chemicalStock, metalStock] = await Promise.all([
-  loadYearData(currentYear),
-  loadStockData(),
-  loadActiveArea()
-]);
+  try {
+    const [chemicalStock, metalStock] = await Promise.all([
+      callRPC("get_dashboard_chemical_stock"),
+      callRPC("get_dashboard_metal_stock")
+    ]);
 
-  renderChemicalStock(chemicalStock);
-  renderMetalStock(metalStock);
+    renderChemicalStock(chemicalStock);
+    renderMetalStock(metalStock);
 
-  stockLoaded = true;
+    stockLoaded = true;
+
+  } catch (error) {
+    console.error("Stock data loading error:", error);
+
+    $("#chemical-stock-body").innerHTML = `
+      <tr>
+        <td colspan="6" class="dashboard-empty">
+          Kimyasal stok bilgileri yüklenemedi.
+        </td>
+      </tr>
+    `;
+
+    $("#metal-stock-body").innerHTML = `
+      <tr>
+        <td colspan="8" class="dashboard-empty">
+          Sac stok bilgileri yüklenemedi.
+        </td>
+      </tr>
+    `;
+  }
 }
+
 
 /* =========================================
    LOAD SELECTED-YEAR DATA
@@ -678,9 +700,10 @@ async function startDashboard() {
     initializeActions();
 
     await Promise.all([
-      loadYearData(currentYear),
-      loadStockData()
-    ]);
+  loadYearData(currentYear),
+  loadStockData(),
+  loadActiveArea()
+]);
 
     document.body.classList.remove("auth-pending");
   } catch (error) {

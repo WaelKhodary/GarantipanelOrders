@@ -601,9 +601,10 @@ async function loadStockData() {
   if (stockLoaded) return;
 
   const [chemicalStock, metalStock] = await Promise.all([
-    callRPC("get_dashboard_chemical_stock"),
-    callRPC("get_dashboard_metal_stock")
-  ]);
+  loadYearData(currentYear),
+  loadStockData(),
+  loadActiveArea()
+]);
 
   renderChemicalStock(chemicalStock);
   renderMetalStock(metalStock);

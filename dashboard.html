@@ -5,105 +5,390 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#C9232D">
+
   <link rel="manifest" href="./manifest.json">
   <link rel="stylesheet" href="./css/style.css">
-  <title>Kontrol Paneli | Garantipanel</title>
+  <link rel="stylesheet" href="./css/dashboard.css">
+
+  <title>Fabrika Dashboard | Garantipanel</title>
 </head>
-<body class="app-page">
-  <header class="topbar">
-    <a class="brand-inline" href="./dashboard.html">
-      <img src="./garantipanel-logo.png" alt="Garantipanel" class="brand-logo">
-    </a>
-    <div class="topbar-actions">
-      <span id="welcome-name" class="welcome-name"></span>
-      <button id="logout-button" class="button outline small-button">Çıkış Yap</button>
-    </div>
-  </header>
 
-  <main class="content">
-    <div class="page-heading">
+<body class="app-page auth-pending">
+
+<header class="topbar">
+  <a class="brand-inline" href="./dashboard.html">
+    <img src="./garantipanel-logo.png"
+         alt="Garantipanel"
+         class="brand-logo">
+  </a>
+
+  <div class="topbar-actions">
+    <span id="welcome-name" class="welcome-name"></span>
+    <button id="logout-button" class="button outline small-button">
+      Çıkış Yap
+    </button>
+  </div>
+</header>
+
+<main class="content dashboard-content">
+
+  <!-- PAGE HEADING -->
+  <div class="page-heading dashboard-heading">
+    <div>
+      <p class="eyebrow">FABRİKA PERFORMANS RAPORU</p>
+      <h1>Kontrol Paneli</h1>
+      <p class="muted">
+        Sipariş, üretim, sevkiyat ve malzeme analizleri.
+      </p>
+    </div>
+
+    <span id="role-chip" class="role-chip">
+      Erişim kontrol ediliyor…
+    </span>
+  </div>
+
+  <!-- REPORT CONTROLS -->
+  <section class="panel dashboard-controls">
+    <div class="dashboard-control-info">
+      <strong>Raporlama Dönemi</strong>
+      <span class="muted">Yıllık fabrika performansını inceleyin.</span>
+    </div>
+
+    <div class="dashboard-control-actions">
+      <label class="dashboard-year-field">
+        <span>Yıl</span>
+        <select id="dashboard-year"></select>
+      </label>
+
+      <button id="dashboard-print" class="button primary">
+        Yazdır / PDF
+      </button>
+    </div>
+  </section>
+
+  <div id="dashboard-message" class="notice">
+    Dashboard verileri yükleniyor…
+  </div>
+
+  <!-- KPI CARDS -->
+  <section class="dashboard-section">
+    <div class="dashboard-section-heading">
       <div>
-        <p class="eyebrow">FABRİKA GENEL GÖRÜNÜMÜ</p>
-        <h1>Kontrol Paneli</h1>
-        <p class="muted">Sipariş yönetim sisteminize hoş geldiniz.</p>
+        <p class="eyebrow">GENEL DURUM</p>
+        <h2>Fabrika Göstergeleri</h2>
       </div>
-      <span id="role-chip" class="role-chip">Erişim kontrol ediliyor…</span>
+      <span class="dashboard-period-label" id="kpi-period"></span>
     </div>
 
-    <section class="stat-grid" aria-label="Sipariş istatistikleri">
-      <article class="stat-card">
-        <span class="stat-label">Toplam Sipariş</span>
-        <strong id="stat-orders">—</strong>
-        <span class="stat-hint">Mevcut veritabanı</span>
+    <div class="dashboard-kpi-grid">
+
+      <article class="stat-card dashboard-kpi">
+        <span class="stat-label">Aktif Siparişler</span>
+        <strong id="stat-active-orders">—</strong>
+        <span class="stat-hint">Mevcut açık siparişler</span>
       </article>
 
-      <article class="stat-card">
+      <article class="stat-card dashboard-kpi">
+        <span class="stat-label">Yeni Siparişler</span>
+        <strong id="stat-received-orders">—</strong>
+        <span class="stat-hint">Seçilen yılda alınan</span>
+      </article>
+
+      <article class="stat-card dashboard-kpi">
         <span class="stat-label">Sipariş Miktarı</span>
         <strong id="stat-ordered">—</strong>
-        <span class="stat-hint">Toplam metre</span>
+        <span class="stat-hint">m² · Seçilen yıl</span>
       </article>
 
-      <article class="stat-card">
-        <span class="stat-label">Üretilen Miktar</span>
+      <article class="stat-card dashboard-kpi">
+        <span class="stat-label">Üretim Miktarı</span>
         <strong id="stat-produced">—</strong>
-        <span class="stat-hint">Toplam üretim</span>
+        <span class="stat-hint">m² · Gerçek üretim</span>
       </article>
 
-      <article class="stat-card">
-        <span class="stat-label">Sevk Edilen Miktar</span>
+      <article class="stat-card dashboard-kpi">
+        <span class="stat-label">Sevkiyat Miktarı</span>
         <strong id="stat-shipped">—</strong>
-        <span class="stat-hint">Toplam sevkiyat</span>
+        <span class="stat-hint">m² · Gerçek sevkiyat</span>
       </article>
-    </section>
 
-    <section class="panel">
-      <div class="panel-heading">
-        <div>
-          <h2>Hızlı Başlangıç</h2>
-          <p class="muted">Hesabınız sisteme başarıyla bağlandı.</p>
+      <article class="stat-card dashboard-kpi">
+        <span class="stat-label">Üretim / Sipariş</span>
+        <strong id="stat-production-rate">—</strong>
+        <span class="stat-hint">Aynı yıl faaliyetleri</span>
+      </article>
+
+      <article class="stat-card dashboard-kpi">
+        <span class="stat-label">Sevkiyat / Sipariş</span>
+        <strong id="stat-shipping-rate">—</strong>
+        <span class="stat-hint">Aynı yıl faaliyetleri</span>
+      </article>
+
+      <article class="stat-card dashboard-kpi">
+        <span class="stat-label">Aktif Sipariş Alanı</span>
+        <strong id="stat-active-area">—</strong>
+        <span class="stat-hint">m² · Mevcut aktif siparişler</span>
+      </article>
+
+    </div>
+
+    <p class="dashboard-footnote">
+      Üretim ve sevkiyat oranları, seçilen yıldaki faaliyetleri
+      aynı yılda alınan sipariş miktarıyla karşılaştırır.
+      Önceki yıllardan gelen siparişlerin üretim ve sevkiyatı
+      da bu değerlere dahildir.
+    </p>
+  </section>
+
+  <!-- MONTHLY ORDER / PRODUCTION / SHIPPING -->
+  <section class="panel dashboard-chart-panel">
+    <div class="dashboard-section-heading">
+      <div>
+        <p class="eyebrow">OPERASYON ANALİZİ</p>
+        <h2>Sipariş – Üretim – Sevkiyat</h2>
+        <p class="muted">
+          Aylık gerçekleşen faaliyetler · m²
+        </p>
+      </div>
+    </div>
+
+    <div id="activity-chart" class="dashboard-chart">
+      Grafik yükleniyor…
+    </div>
+
+    <div class="chart-legend">
+      <span><i class="legend-dot orders-dot"></i>Sipariş</span>
+      <span><i class="legend-dot production-dot"></i>Üretim</span>
+      <span><i class="legend-dot shipping-dot"></i>Sevkiyat</span>
+    </div>
+  </section>
+
+  <!-- CHEMICAL ANALYSIS -->
+  <section class="dashboard-section">
+    <div class="dashboard-section-heading">
+      <div>
+        <p class="eyebrow">HAMMADDE ANALİZİ</p>
+        <h2>Kimyasal Malzemeler</h2>
+        <p class="muted">Aylık satın alma ve tüketim · kg</p>
+      </div>
+    </div>
+
+    <section class="panel dashboard-chart-panel">
+      <div id="chemical-chart" class="dashboard-chart">
+        Grafik yükleniyor…
+      </div>
+
+      <div class="chart-legend">
+        <span><i class="legend-dot purchase-dot"></i>Satın Alma</span>
+        <span><i class="legend-dot consumption-dot"></i>Tüketim</span>
+      </div>
+    </section>
+  </section>
+
+  <!-- METAL ANALYSIS -->
+  <section class="dashboard-section">
+    <div class="dashboard-section-heading">
+      <div>
+        <p class="eyebrow">HAMMADDE ANALİZİ</p>
+        <h2>Sac Malzemeler</h2>
+        <p class="muted">
+          Aylık satın alma ve tüketim
+        </p>
+      </div>
+    </div>
+
+    <div class="dashboard-chart-grid">
+
+      <section class="panel dashboard-chart-panel">
+        <h3>Ağırlık Analizi</h3>
+        <p class="muted">Kilogram (kg)</p>
+
+        <div id="metal-kg-chart" class="dashboard-chart">
+          Grafik yükleniyor…
         </div>
+
+        <div class="chart-legend">
+          <span><i class="legend-dot purchase-dot"></i>Satın Alma</span>
+          <span><i class="legend-dot consumption-dot"></i>Tüketim</span>
+        </div>
+      </section>
+
+      <section class="panel dashboard-chart-panel">
+        <h3>Uzunluk Analizi</h3>
+        <p class="muted">Metre (m)</p>
+
+        <div id="metal-meter-chart" class="dashboard-chart">
+          Grafik yükleniyor…
+        </div>
+
+        <div class="chart-legend">
+          <span><i class="legend-dot purchase-dot"></i>Satın Alma</span>
+          <span><i class="legend-dot consumption-dot"></i>Tüketim</span>
+        </div>
+      </section>
+
+    </div>
+  </section>
+
+  <!-- CURRENT METAL STOCK -->
+  <section class="dashboard-section stock-section">
+    <div class="dashboard-section-heading">
+      <div>
+        <p class="eyebrow">GÜNCEL STOK DURUMU</p>
+        <h2>Sac Stokları</h2>
+        <p class="muted">
+          Mevcut pozitif stok bakiyeleri · kg
+        </p>
       </div>
 
-      <div id="dashboard-message" class="notice">Hesap bilgileriniz ve sipariş özeti yükleniyor…</div>
+      <strong id="metal-stock-total" class="stock-total">—</strong>
+    </div>
 
-      <div class="quick-links">
-        <a class="quick-link" href="./orders.html">
-          <span class="quick-icon">▤</span>
-          <span>
-            <strong>Siparişleri Görüntüle</strong>          
-            <small>Fabrika siparişlerini arayın ve inceleyin</small>
-          </span>
-          <span class="arrow">→</span>
-        </a>
-<a class="quick-link" href="./production-planning.html">
-  <span class="quick-icon">▥</span>
-  <span>
-    <strong>Üretim Planlama</strong>
-    <small>Üretim sırasını ve sipariş planlamasını görüntüleyin</small>
-  </span>
-  <span class="arrow">→</span>
-</a>
-        <a id="admin-link" class="quick-link hidden" href="./admin.html">
-          <span class="quick-icon">⚙</span>
-          <span>
-            <strong>Yönetim</strong>
-            <small>Yöneticiye özel yönetim araçları</small>
-          </span>
-          <span class="arrow">→</span>
-        </a>
+    <section class="panel dashboard-table-panel">
+      <div class="table-scroll">
+        <table class="orders-table dashboard-table">
+          <thead>
+            <tr>
+              <th>Bobin No</th>
+              <th>Tedarikçi</th>
+              <th>Kalınlık</th>
+              <th>Genişlik</th>
+              <th>Renk</th>
+              <th class="numeric">Alınan kg</th>
+              <th class="numeric">Tüketilen kg</th>
+              <th class="numeric">Mevcut kg</th>
+            </tr>
+          </thead>
+
+          <tbody id="metal-stock-body">
+            <tr>
+              <td colspan="8" class="table-message">
+                Stok bilgileri yükleniyor…
+              </td>
+            </tr>
+          </tbody>
+
+          <tfoot>
+            <tr>
+              <th colspan="5">TOPLAM</th>
+              <th id="metal-purchased-total" class="numeric">—</th>
+              <th id="metal-consumed-total" class="numeric">—</th>
+              <th id="metal-balance-total" class="numeric">—</th>
+            </tr>
+          </tfoot>
+        </table>
       </div>
     </section>
+  </section>
 
-    <p class="footnote">Bu liste, sipariş listesinin en son güncellenmiş halini temsil eder.</p>
-  </main>
+  <!-- CURRENT CHEMICAL STOCK -->
+  <section class="dashboard-section stock-section">
+    <div class="dashboard-section-heading">
+      <div>
+        <p class="eyebrow">GÜNCEL STOK DURUMU</p>
+        <h2>Kimyasal Stokları</h2>
+        <p class="muted">
+          Mevcut pozitif stok bakiyeleri · kg
+        </p>
+      </div>
 
-  <script type="module" src="./js/dashboard.js"></script>
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () =>
-        navigator.serviceWorker.register("./service-worker.js").catch(console.error)
-      );
-    }
-  </script>
+      <strong id="chemical-stock-total" class="stock-total">—</strong>
+    </div>
+
+    <section class="panel dashboard-table-panel">
+      <div class="table-scroll">
+        <table class="orders-table dashboard-table">
+          <thead>
+            <tr>
+              <th>Tedarikçi</th>
+              <th>Kimyasal Türü</th>
+              <th>Marka</th>
+              <th class="numeric">Alınan kg</th>
+              <th class="numeric">Tüketilen kg</th>
+              <th class="numeric">Mevcut kg</th>
+            </tr>
+          </thead>
+
+          <tbody id="chemical-stock-body">
+            <tr>
+              <td colspan="6" class="table-message">
+                Stok bilgileri yükleniyor…
+              </td>
+            </tr>
+          </tbody>
+
+          <tfoot>
+            <tr>
+              <th colspan="3">TOPLAM</th>
+              <th id="chemical-purchased-total" class="numeric">—</th>
+              <th id="chemical-consumed-total" class="numeric">—</th>
+              <th id="chemical-balance-total" class="numeric">—</th>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+  </section>
+
+  <!-- QUICK NAVIGATION -->
+  <section class="panel dashboard-navigation">
+    <div class="panel-heading">
+      <div>
+        <h2>Hızlı Başlangıç</h2>
+        <p class="muted">Diğer sistem bölümlerine erişin.</p>
+      </div>
+    </div>
+
+    <div class="quick-links">
+
+      <a class="quick-link" href="./orders.html">
+        <span class="quick-icon">▤</span>
+        <span>
+          <strong>Siparişleri Görüntüle</strong>
+          <small>Fabrika siparişlerini inceleyin</small>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="quick-link" href="./production-planning.html">
+        <span class="quick-icon">▥</span>
+        <span>
+          <strong>Üretim Planlama</strong>
+          <small>Üretim sırasını ve planlamayı yönetin</small>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+
+      <a id="admin-link"
+         class="quick-link hidden"
+         href="./admin.html">
+        <span class="quick-icon">⚙</span>
+        <span>
+          <strong>Yönetim</strong>
+          <small>Kullanıcı ve sistem yönetimi</small>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+
+    </div>
+  </section>
+
+  <p class="footnote">
+    Garantipanel · Fabrika Yönetim Sistemi
+  </p>
+
+</main>
+
+<script type="module" src="./js/dashboard.js"></script>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () =>
+      navigator.serviceWorker.register("./service-worker.js")
+        .catch(console.error)
+    );
+  }
+</script>
+
 </body>
 </html>

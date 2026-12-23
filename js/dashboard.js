@@ -45,6 +45,7 @@ const COLORS = {
 
 let currentYear = new Date().getFullYear();
 let stockLoaded = false;
+let activeAreaLoaded = false;
 
 /* =========================================
    GENERAL HELPERS
@@ -216,6 +217,25 @@ function renderKPIs(data) {
   }
 
   setText("#kpi-period", String(currentYear));
+}
+
+
+
+async function loadActiveArea() {
+  if (activeAreaLoaded) return;
+
+  try {
+    const result = await callRPC("get_dashboard_active_area");
+
+    const remainingArea = Number(result) || 0;
+
+    setText("#stat-active-area", formatM2(remainingArea));
+
+    activeAreaLoaded = true;
+  } catch (error) {
+    console.error("Active production area error:", error);
+    setText("#stat-active-area", "Hata");
+  }
 }
 
 /* =========================================

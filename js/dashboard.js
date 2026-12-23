@@ -15,7 +15,6 @@ const roleNames = {
 };
 
 const numberFormat = new Intl.NumberFormat("tr-TR", {
-  minimumFractionDigits: 0,
   maximumFractionDigits: 2
 });
 
@@ -35,20 +34,18 @@ const formatKg = (value) => `${formatNumber(value)} kg`;
 
 const COLORS = {
   red: "#C9232D",
-  dark: "#424B57",
   blue: "#5486B8",
   green: "#39966C",
-  gray: "#D9DEE5",
   grid: "#E9EDF1",
   text: "#737D89"
 };
 
 let currentYear = new Date().getFullYear();
-let stockLoaded = false;
-let activeAreaLoaded = false;
+let yearRequestId = 0;
+let stockPromise = null;
 
 /* =========================================
-   GENERAL HELPERS
+   HELPERS
 ========================================= */
 
 function setText(selector, value) {
@@ -66,9 +63,7 @@ function showMessage(message, isError = false) {
 
 function setLoading(loading) {
   const content = $(".dashboard-content") || $(".content");
-  if (content) {
-    content.classList.toggle("dashboard-loading", loading);
-  }
+  content?.classList.toggle("dashboard-loading", loading);
 }
 
 function getRows(data) {
@@ -88,8 +83,6 @@ function escapeHTML(value) {
 }
 
 function getMonthLabel(row, index) {
-  if (row.month_label) return row.month_label;
-
   const date = row.month_start
     ? new Date(`${row.month_start}T12:00:00`)
     : new Date(currentYear, index, 1);
@@ -97,6 +90,20 @@ function getMonthLabel(row, index) {
   return new Intl.DateTimeFormat("tr-TR", {
     month: "short"
   }).format(date);
+}
+
+function formatCompact(value) {
+  const number = Number(value) || 0;
+
+  if (number >= 1000000) {
+    return `${formatNumber(number / 1000000)}M`;
+  }
+
+  if (number >= 1000) {
+    return `${formatNumber(number / 1000)}K`;
+  }
+
+  return formatNumber(number);
 }
 
 async function callRPC(name, parameters = {}) {
@@ -147,7 +154,6 @@ async function checkAccess() {
   setText("#welcome-name", profile.full_name || session.user.email);
   setText("#role-chip", roleNames[profile.role]);
 
-  // User management remains Manager-only.
   if (profile.role === "manager") {
     $("#admin-link")?.classList.remove("hidden");
   }
@@ -175,19 +181,18 @@ function initializeYearSelector() {
   selector.value = String(currentYear);
 
   selector.addEventListener("change", async () => {
-    const selectedYear = Number(selector.value);
+    const year = Number(selector.value);
 
-    if (!Number.isInteger(selectedYear)) return;
+    if (!Number.isInteger(year)) return;
 
-    currentYear = selectedYear;
-    await loadYearData(selectedYear);
+    currentYear = year;
+    await loadYearData(year);
   });
 }
 
 /* =========================================
    KPI CARDS
 ========================================= */
-
 
 function renderKPIs(data) {
   const kpi = getRows(data)[0] || {};
@@ -208,27 +213,8 @@ function renderKPIs(data) {
     `${formatDecimal(kpi.shipping_rate)}%`
   );
 
-  // Active production workload is loaded separately.
-  // Do not overwrite its value when changing the reporting year.
-
   setText("#kpi-period", String(currentYear));
 }
-
-async function loadActiveArea() {
-  try {
-    const result = await callRPC("get_dashboard_active_area");
-
-    const remainingArea = Number(result) || 0;
-
-    setText("#stat-active-area", formatM2(remainingArea));
-
-    activeAreaLoaded = true;
-  } catch (error) {
-    console.error("Active production area error:", error);
-    setText("#stat-active-area", "Hata");
-  }
-}
-
 
 /* =========================================
    SVG CHART ENGINE
@@ -265,8 +251,10 @@ function renderBarChart(selector, rows, series, options = {}) {
   );
 
   const gap = 3;
+
   const y = (value) =>
-    margin.top + chartHeight - (value / roundedMaximum) * chartHeight;
+    margin.top + chartHeight -
+    (value / roundedMaximum) * chartHeight;
 
   let svg = `
     <svg viewBox="0 0 ${width} ${height}"
@@ -274,7 +262,6 @@ function renderBarChart(selector, rows, series, options = {}) {
          aria-label="${escapeHTML(options.label || "Dashboard chart")}">
   `;
 
-  // Horizontal grid lines and labels.
   for (let i = 0; i <= 4; i++) {
     const value = roundedMaximum * (i / 4);
     const yPosition = y(value);
@@ -286,7 +273,6 @@ function renderBarChart(selector, rows, series, options = {}) {
         x2="${width - margin.right}"
         y2="${yPosition}"
         stroke="${COLORS.grid}"
-        stroke-width="1"
       />
       <text
         x="${margin.left - 8}"
@@ -298,10 +284,10 @@ function renderBarChart(selector, rows, series, options = {}) {
     `;
   }
 
-  // Bars and month labels.
   rows.forEach((row, index) => {
-    const groupCenter = margin.left + groupWidth * (index + 0.5);
-    const totalBarsWidth =
+    const center = margin.left + groupWidth * (index + 0.5);
+
+    const totalWidth =
       series.length * barWidth + (series.length - 1) * gap;
 
     series.forEach((item, seriesIndex) => {
@@ -309,8 +295,7 @@ function renderBarChart(selector, rows, series, options = {}) {
       const barHeight = (value / roundedMaximum) * chartHeight;
 
       const xPosition =
-        groupCenter -
-        totalBarsWidth / 2 +
+        center - totalWidth / 2 +
         seriesIndex * (barWidth + gap);
 
       const yPosition = margin.top + chartHeight - barHeight;
@@ -331,7 +316,7 @@ function renderBarChart(selector, rows, series, options = {}) {
 
     svg += `
       <text
-        x="${groupCenter}"
+        x="${center}"
         y="${height - 12}"
         text-anchor="middle"
         font-size="11"
@@ -357,53 +342,25 @@ function renderBarChart(selector, rows, series, options = {}) {
   container.innerHTML = svg + legend;
 }
 
-function formatCompact(value) {
-  const number = Number(value) || 0;
-
-  if (number >= 1000000) {
-    return `${formatNumber(number / 1000000)}M`;
-  }
-
-  if (number >= 1000) {
-    return `${formatNumber(number / 1000)}K`;
-  }
-
-  return formatNumber(number);
-}
-
 /* =========================================
-   MONTHLY ACTIVITY CHART
+   MONTHLY ACTIVITY
 ========================================= */
 
 function renderActivityChart(data) {
-  const rows = getRows(data);
-
   renderBarChart(
     "#activity-chart",
-    rows,
+    getRows(data),
     [
-      {
-        key: "ordered_m2",
-        label: "Sipariş",
-        color: COLORS.red
-      },
-      {
-        key: "produced_m2",
-        label: "Üretim",
-        color: COLORS.blue
-      },
-      {
-        key: "shipped_m2",
-        label: "Sevkiyat",
-        color: COLORS.green
-      }
+      { key: "ordered_m2", label: "Sipariş", color: COLORS.red },
+      { key: "produced_m2", label: "Üretim", color: COLORS.blue },
+      { key: "shipped_m2", label: "Sevkiyat", color: COLORS.green }
     ],
-    { label: "Monthly orders, production and shipping in square meters" }
+    { label: "Monthly orders, production and shipping" }
   );
 }
 
 /* =========================================
-   CHEMICAL MONTHLY CHART
+   CHEMICAL MONTHLY
 ========================================= */
 
 function renderChemicalChart(data) {
@@ -411,77 +368,50 @@ function renderChemicalChart(data) {
     "#chemical-chart",
     getRows(data),
     [
-      {
-        key: "purchased_kg",
-        label: "Satın Alınan (kg)",
-        color: COLORS.blue
-      },
-      {
-        key: "consumed_kg",
-        label: "Tüketilen (kg)",
-        color: COLORS.red
-      }
+      { key: "purchased_kg", label: "Satın Alınan (kg)", color: COLORS.blue },
+      { key: "consumed_kg", label: "Tüketilen (kg)", color: COLORS.red }
     ],
-    { label: "Monthly chemical purchases and consumption in kilograms" }
+    { label: "Monthly chemical purchases and consumption" }
   );
 }
 
 /* =========================================
-   METAL MONTHLY CHARTS
+   METAL MONTHLY
 ========================================= */
 
 function renderMetalCharts(data) {
   const rows = getRows(data);
 
-  // Annual purchases and consumption.
-  const annualPurchased = rows.reduce(
+  const purchased = rows.reduce(
     (sum, row) => sum + Number(row.purchased_kg || 0), 0
   );
 
-  const annualConsumed = rows.reduce(
+  const consumed = rows.reduce(
     (sum, row) => sum + Number(row.consumed_kg || 0), 0
   );
 
-  setText("#metal-year-purchased", formatKg(annualPurchased));
-  setText("#metal-year-consumed", formatKg(annualConsumed));
+  setText("#metal-year-purchased", formatKg(purchased));
+  setText("#metal-year-consumed", formatKg(consumed));
 
   setText("#metal-year-purchased-label", `${currentYear} Satın Alınan`);
   setText("#metal-year-consumed-label", `${currentYear} Tüketilen`);
 
-  // Monthly weight chart.
   renderBarChart(
     "#metal-kg-chart",
     rows,
     [
-      {
-        key: "purchased_kg",
-        label: "Satın Alınan (kg)",
-        color: COLORS.blue
-      },
-      {
-        key: "consumed_kg",
-        label: "Tüketilen (kg)",
-        color: COLORS.red
-      }
+      { key: "purchased_kg", label: "Satın Alınan (kg)", color: COLORS.blue },
+      { key: "consumed_kg", label: "Tüketilen (kg)", color: COLORS.red }
     ],
     { label: "Monthly metal purchases and consumption in kilograms" }
   );
 
-  // Monthly meter chart.
   renderBarChart(
     "#metal-meter-chart",
     rows,
     [
-      {
-        key: "purchased_meters",
-        label: "Satın Alınan (m)",
-        color: COLORS.blue
-      },
-      {
-        key: "consumed_meters",
-        label: "Tüketilen (m)",
-        color: COLORS.red
-      }
+      { key: "purchased_meters", label: "Satın Alınan (m)", color: COLORS.blue },
+      { key: "consumed_meters", label: "Tüketilen (m)", color: COLORS.red }
     ],
     { label: "Monthly metal purchases and consumption in meters" }
   );
@@ -495,7 +425,7 @@ function renderChemicalStock(data) {
   const rows = getRows(data);
   const body = $("#chemical-stock-body");
 
-  if (!body) return;
+  if (!body) throw new Error("chemical-stock-body element not found.");
 
   const purchased = rows.reduce(
     (sum, row) => sum + Number(row.purchased_kg || 0), 0
@@ -543,7 +473,7 @@ function renderMetalStock(data) {
   const rows = getRows(data);
   const body = $("#metal-stock-body");
 
-  if (!body) return;
+  if (!body) throw new Error("metal-stock-body element not found.");
 
   const purchased = rows.reduce(
     (sum, row) => sum + Number(row.purchased_kg || 0), 0
@@ -586,14 +516,13 @@ function renderMetalStock(data) {
 }
 
 /* =========================================
-   LOAD ALL-HISTORY STOCK DATA
+   LOAD STOCK DATA ONCE
 ========================================= */
 
-
 async function loadStockData() {
-  if (stockLoaded) return;
+  if (stockPromise) return stockPromise;
 
-  try {
+  stockPromise = (async () => {
     const [chemicalStock, metalStock] = await Promise.all([
       callRPC("get_dashboard_chemical_stock"),
       callRPC("get_dashboard_metal_stock")
@@ -602,50 +531,60 @@ async function loadStockData() {
     renderChemicalStock(chemicalStock);
     renderMetalStock(metalStock);
 
-    stockLoaded = true;
+    return true;
+  })();
 
+  try {
+    await stockPromise;
   } catch (error) {
-    console.error("Stock data loading error:", error);
+    stockPromise = null;
 
-    $("#chemical-stock-body").innerHTML = `
-      <tr>
-        <td colspan="6" class="dashboard-empty">
-          Kimyasal stok bilgileri yüklenemedi.
-        </td>
-      </tr>
-    `;
+    console.error("Stock loading error:", error);
 
-    $("#metal-stock-body").innerHTML = `
-      <tr>
-        <td colspan="8" class="dashboard-empty">
-          Sac stok bilgileri yüklenemedi.
-        </td>
-      </tr>
-    `;
+    const chemicalBody = $("#chemical-stock-body");
+    const metalBody = $("#metal-stock-body");
+
+    if (chemicalBody) {
+      chemicalBody.innerHTML = `
+        <tr><td colspan="6" class="dashboard-empty">
+          Kimyasal stok yüklenemedi: ${escapeHTML(error.message)}
+        </td></tr>
+      `;
+    }
+
+    if (metalBody) {
+      metalBody.innerHTML = `
+        <tr><td colspan="8" class="dashboard-empty">
+          Sac stok yüklenemedi: ${escapeHTML(error.message)}
+        </td></tr>
+      `;
+    }
+
+    throw error;
   }
 }
 
-
 /* =========================================
-   LOAD SELECTED-YEAR DATA
+   LOAD SELECTED YEAR
 ========================================= */
 
 async function loadYearData(year) {
+  const requestId = ++yearRequestId;
+
   setLoading(true);
   showMessage(`${year} yılı raporları yükleniyor...`);
 
   try {
-    const [
-      kpis,
-      activity,
-      chemicalMonthly,
-      metalMonthly
-    ] = await Promise.all([
-      callRPC("get_dashboard_kpis", { p_year: year }),
-      callRPC("get_dashboard_monthly_activity", { p_year: year }),
-      callRPC("get_dashboard_chemical_monthly", { p_year: year }),
-      callRPC("get_dashboard_metal_monthly", { p_year: year })
-    ]);
+    const [kpis, activity, chemicalMonthly, metalMonthly] =
+      await Promise.all([
+        callRPC("get_dashboard_kpis", { p_year: year }),
+        callRPC("get_dashboard_monthly_activity", { p_year: year }),
+        callRPC("get_dashboard_chemical_monthly", { p_year: year }),
+        callRPC("get_dashboard_metal_monthly", { p_year: year })
+      ]);
+
+    // Ignore outdated requests.
+    if (requestId !== yearRequestId) return;
 
     renderKPIs(kpis);
     renderActivityChart(activity);
@@ -654,18 +593,20 @@ async function loadYearData(year) {
 
     showMessage(`${year} yılı raporları başarıyla yüklendi.`);
   } catch (error) {
-    console.error("Dashboard year data error:", error);
-    showMessage(
-      `Rapor verileri yüklenemedi: ${error.message}`,
-      true
-    );
+    if (requestId !== yearRequestId) return;
+
+    console.error("Year report loading error:", error);
+
+    showMessage(`Raporlar yüklenemedi: ${error.message}`, true);
   } finally {
-    setLoading(false);
+    if (requestId === yearRequestId) {
+      setLoading(false);
+    }
   }
 }
 
 /* =========================================
-   LOGOUT AND PRINT
+   ACTIONS
 ========================================= */
 
 function initializeActions() {
@@ -673,8 +614,7 @@ function initializeActions() {
     const { error } = await supabase.auth.signOut();
 
     if (error) {
-      console.error("Logout error:", error);
-      showMessage("Çıkış yapılamadı. Lütfen tekrar deneyin.", true);
+      showMessage("Çıkış yapılamadı.", true);
       return;
     }
 
@@ -687,7 +627,7 @@ function initializeActions() {
 }
 
 /* =========================================
-   START DASHBOARD
+   START
 ========================================= */
 
 async function startDashboard() {
@@ -699,16 +639,36 @@ async function startDashboard() {
     initializeYearSelector();
     initializeActions();
 
-    await Promise.all([
-  loadYearData(currentYear),
-  loadStockData(),
-  loadActiveArea()
-]);
+    // Load year reports and stock simultaneously.
+    const results = await Promise.allSettled([
+      loadYearData(currentYear),
+      loadStockData(),
+      callRPC("get_dashboard_active_area").then((result) => {
+        const value = Array.isArray(result)
+          ? result[0]
+          : result;
+
+        const remaining = typeof value === "object" && value !== null
+          ? value.remaining_production_m2 ?? value.get_dashboard_active_area
+          : value;
+
+        setText("#stat-active-area", formatM2(remaining));
+      })
+    ]);
+
+    results.forEach((result) => {
+      if (result.status === "rejected") {
+        console.error("Dashboard section error:", result.reason);
+      }
+    });
 
     document.body.classList.remove("auth-pending");
+
   } catch (error) {
     console.error("Dashboard startup error:", error);
+
     showMessage(`Dashboard başlatılamadı: ${error.message}`, true);
+
     document.body.classList.remove("auth-pending");
   }
 }

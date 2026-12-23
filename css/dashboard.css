@@ -446,3 +446,90 @@
     border: 1px solid #ddd;
   }
 }
+/* =========================================
+   SAC FIRE ANALYSIS
+========================================= */
+
+.metal-waste-section {
+  margin-top: 28px;
+}
+
+.metal-waste-rate {
+  min-width: 155px;
+  padding: 14px 20px;
+  border: 1px solid #f0d4d5;
+  border-radius: 12px;
+  background: #fff5f5;
+  text-align: center;
+}
+
+.metal-waste-rate span {
+  display: block;
+  color: #737d89;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.metal-waste-rate strong {
+  display: block;
+  color: #c9232d;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.metal-waste-rate.is-negative {
+  background: #eef8f2;
+  border-color: #cce8d7;
+}
+
+.metal-waste-rate.is-negative strong {
+  color: #258653;
+}
+
+.metal-waste-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.metal-waste-card {
+  min-width: 0;
+}
+
+.metal-waste-note {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-left: 3px solid #c9232d;
+  background: #f7f8fa;
+  border-radius: 5px;
+  color: #68717d;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.metal-waste-note strong {
+  color: #333b45;
+}
+
+@media (max-width: 900px) {
+  .metal-waste-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .metal-waste-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .metal-waste-section .dashboard-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .metal-waste-rate {
+    width: 100%;
+  }
+}
